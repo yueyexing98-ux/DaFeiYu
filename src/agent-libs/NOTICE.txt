@@ -1,0 +1,46 @@
+DaFeiYu desktop distribution
+
+Character design reference
+Copyright (c) 2026 YunYueSama
+https://github.com/YunYueSama/codex-deepseek-pet
+The character art and movements were redrawn. The statistics panels, fishing,
+ship and cabin, native rendering and desktop host are modifications by this
+project. See Character-LICENSE.txt and Character-attribution.md.
+
+Windows metering and shared data reader
+System.Text.Json, System.Memory, System.Text.Encodings.Web, System.Buffers,
+System.IO.Pipelines, Microsoft.Bcl.AsyncInterfaces, System.Numerics.Vectors,
+System.Threading.Tasks.Extensions, System.Runtime.CompilerServices.Unsafe
+Copyright (c) .NET Foundation and Contributors. Copyright (c) Microsoft Corporation.
+ZstdSharp.Port 0.9.1 by Oleg Stepanischev. See ZstdSharp.txt and Zstandard.txt.
+
+Additional macOS and Linux components
+.NET runtime. Copyright (c) .NET Foundation and Contributors.
+Avalonia 11.3.24. Copyright 2013-2026 The AvaloniaUI Project.
+MicroCom.Runtime 0.11.0. Copyright 2021 Nikita Tsukanov.
+Tmds.DBus.Protocol 0.21.3. Copyright Tom Deseyn.
+SkiaSharp and HarfBuzzSharp. Copyright (c) Microsoft Corporation.
+Resource Han Rounded CN Medium 0.990, subset and renamed Harbor Round Subset.
+Copyright © 2018—2022 Cyano Hao. Portions © 2014-2021 Adobe.
+https://github.com/CyanoHao/Resource-Han-Rounded
+See HarborRound-OFL.txt for the SIL Open Font License 1.1.
+
+MIT License for the Microsoft .NET components, Avalonia, MicroCom and Tmds.DBus
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

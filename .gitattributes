@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.cs text
+*.csproj text
+*.ps1 text
+*.py text
+*.mjs text
+*.md text
+*.png binary
+*.ico binary
+*.wav binary
+*.ogg binary
+*.m4a binary
+*.mp4 binary
+*.ttf binary
+*.xlsx binary

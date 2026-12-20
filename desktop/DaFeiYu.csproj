@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>DaFeiYu</AssemblyName>
+    <Version>0.20.0</Version>
+    <RootNamespace>Pulse</RootNamespace>
+    <Product>大肥鱼干饭记</Product>
+    <Description>大肥鱼 · 本地 Token 用量与钓鱼挂件</Description>
+    <ApplicationIcon>../src/pulse.ico</ApplicationIcon>
+    <DefineConstants>$(DefineConstants);PORTABLE</DefineConstants>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseAppHost>true</UseAppHost>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24"/>
+    <PackageReference Include="ZstdSharp.Port" Version="0.9.1"/>
+    <PackageReference Include="NVorbis" Version="0.10.5"/>
+    <EmbeddedResource Include="../src/audio/harbor.ogg" LogicalName="harbor.ogg"/>
+    <EmbeddedResource Include="../src/audio/foley/*.wav" LogicalName="foley.%(Filename)%(Extension)"/>
+    <EmbeddedResource Include="../src/audio/CREDITS.md" LogicalName="audio-credits"/>
+    <EmbeddedResource Include="../src/audio/NVorbis-LICENSE.txt" LogicalName="NVorbis-license"/>
+    <Compile Include="../src/*.cs" Exclude="../src/Program.cs" Link="Shared/%(Filename)%(Extension)"/>
+    <Compile Include="../tests/SourceCheck.cs" Link="Diagnostics/SourceCheck.cs"/>
+    <EmbeddedResource Include="../src/whale/LICENSE" LogicalName="whale-license"/>
+    <EmbeddedResource Include="../src/whale/ASSET_LICENSE.md" LogicalName="whale-attribution"/>
+    <EmbeddedResource Include="../src/fish/SOURCES.md" LogicalName="fish-sources"/>
+    <EmbeddedResource Include="../src/pulse.ico" LogicalName="pulse.ico"/>
+    <EmbeddedResource Include="HarborRound.ttf" LogicalName="HarborRound.ttf"/>
+    <EmbeddedResource Include="OFL-License.txt" LogicalName="OFL-License.txt"/>
+    <None Update="OFL-License.txt" CopyToOutputDirectory="PreserveNewest"/>
+    <EmbeddedResource Include="../src/home/ports/harbor.png" LogicalName="harbor"/>
+    <EmbeddedResource Include="../src/home/ports/launch.png;../src/home/ports/yacht.png;../src/home/ports/liner.png" LogicalName="room-%(Filename)"/>
+    <EmbeddedResource Include="../src/home/ports/launch-sun.png" LogicalName="sun-launch"/>
+    <EmbeddedResource Include="../src/home/ports/yacht-sun.png" LogicalName="sun-yacht"/>
+    <EmbeddedResource Include="../src/home/ports/liner-sun.png" LogicalName="sun-liner"/>
+    <EmbeddedResource Include="../src/ui/cel/fittings.png;../src/ui/cel/tokens.png;../src/ui/cel/ships.png" LogicalName="ui-%(Filename)"/>
+    <EmbeddedResource Include="../src/fish/shoal/sheet-*.png">
+      <LogicalName>shoal-$([System.String]::Copy('%(Filename)').Replace('sheet-',''))</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>
