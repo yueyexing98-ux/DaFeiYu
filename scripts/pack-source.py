@@ -11,6 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 # Do not glob the working tree. Include only source, public docs and known assets.
 INCLUDE = (
     ".gitignore", ".gitattributes", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md",
+    ".agents/plugins/marketplace.json", ".claude-plugin/marketplace.json",
+    "plugins/dafeiyu/plugin.json", "plugins/dafeiyu/.claude-plugin/plugin.json",
+    "plugins/dafeiyu/README.md", "plugins/dafeiyu/LICENSE", "plugins/dafeiyu/assets/rice.png",
+    "plugins/dafeiyu/skills/dafeiyu/SKILL.md", "plugins/dafeiyu/skills/dafeiyu/agents/openai.yaml",
+    "plugins/dafeiyu/skills/dafeiyu/scripts/harbor.mjs", "plugins/dafeiyu/skills/dafeiyu/scripts/rules.json",
+    "plugins/dafeiyu/package.json", "plugins/dafeiyu/cordis.patch.yml", "plugins/dafeiyu/index.js",
+    "plugins/dafeiyu/locale/en.json", "plugins/dafeiyu/locale/zh.json",
+    "docs/listing/*.md", "scripts/listing-kit.html", "tests/plugin.test.mjs",
     "docs/*.md", "docs/modes.png", "docs/startup.png", "design/balance/README.md", "design/balance/大肥鱼钓鱼数值表.xlsx",
     "src/*.cs", "src/pulse.ico", "src/whale/LICENSE", "src/whale/ASSET_LICENSE.md",
     "src/agent-libs/*.txt", "src/agent-libs/MeterPackages.csproj", "src/agent-libs/packages.lock.json",

@@ -10,6 +10,12 @@
 
 [上手说明](desktop/使用说明.txt) · [鱼价和成长表](design/balance/README.md) · [68 种鱼获](reviews/12-atlas/atlas.png) · [接入其他 Agent](integrations/README.md) · [开发与测试](docs/BUILD.md) · [本版检查记录](docs/QA.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
+## 在 Agent 里使用大肥鱼
+
+配套技能支持 Codex、Claude Code 和 DeepSeek Harness。可以问「大肥鱼，2,500 万 Token 能钓多久？」「大肥鱼的米饭还差多少？」「帮我把大肥鱼从托盘叫回来」。试算和查鱼价无需存档，读取进度及唤回需在运行挂件的电脑上操作。使用随包脚本需 Node.js 18 或以上版本。
+
+**技能处于送审准备阶段，尚未上架。** 独立桌面挂件仍可直接下载。安装技能不会替你下载或运行程序。三端共用同一用户的挂件进度，不重复上报用量。详见[技能说明](plugins/dafeiyu/README.md)、[隐私说明](docs/PRIVACY.md)和[目录准备清单](docs/listing/README.md)。
+
 ## 下载和启动
 
 点击下表中对应的文件名即可下载。Windows 和 Linux 请保留解压后的全部文件。GitHub 自动生成的 Source code 压缩包供开发者构建使用。
@@ -24,7 +30,7 @@
 
 Windows 包未进行发行者签名。macOS 包使用临时签名，未经 Apple 公证，系统可能阻止启动。Linux 需要使用 glibc 的桌面系统、X11 或 XWayland，透明效果需要合成器，音频需要 PulseAudio 或兼容的 PipeWire 服务。
 
-每次启动时会显示[免费使用提醒](docs/startup.png)。勾选「不再提醒」立即生效。想恢复提醒，可以退出挂件，删除下方数据目录中的 `startup-notice.off`，再打开挂件。点击 B 站或 GitHub 按钮会在默认浏览器中打开链接。
+启动时会显示[三步玩法和免费使用提醒](docs/startup.png)。勾选「不再提醒」立即生效。想恢复提醒，可以退出挂件，删除下方数据目录中的 `startup-notice.off`，再打开挂件。点击 B 站或 GitHub 按钮会在默认浏览器中打开链接。
 
 ### 隐藏后怎么找回来
 
@@ -43,6 +49,8 @@ Windows 上点击任务栏右下角的 **∧**，找到**白米饭碗图标**。
 [行走中返回](reviews/16-return/return.mp4) · [甲板与船体](reviews/17-water/water.mp4) · [原声吉他和互动音效试听](reviews/18-fleet/listening.m4a) · [模拟养成路线](reviews/18-fleet/README.md)
 
 ## 用量与隐私
+
+有关技能和独立桌面应用各自处理的数据、保留时间和清理方法，请见[隐私说明](docs/PRIVACY.md)。
 
 - 挂件显示时每秒检查本机日志。Codex 读取本机已有的会话用量，已入账进度会保留。其他 Agent 从启用后开始累计，暂停期间的记录不会补发。
 - 支持 Claude Code、DeepSeek DSH、MiniMax Code 等兼容的本地日志。来源有可识别的真实用量后才出现。没有用量记录的封闭客户端无法直接统计。其他工具可用[本地计量接口](integrations/README.md)写入真实用量。

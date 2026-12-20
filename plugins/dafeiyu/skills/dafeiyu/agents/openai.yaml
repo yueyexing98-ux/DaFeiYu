@@ -1,0 +1,4 @@
+interface:
+  display_name: "大肥鱼干饭记"
+  short_description: "查看米饭和鱼获，试算钓鱼收益，找回藏进托盘的大肥鱼桌面挂件"
+  default_prompt: "用 $dafeiyu 看看我的饭桶里有几碗饭，还差多少 Token 能攒到下一碗。"

@@ -13,8 +13,8 @@ using Tray=System.Windows.Forms;
 [assembly: System.Reflection.AssemblyTitle("大肥鱼干饭记")]
 [assembly: System.Reflection.AssemblyProduct("大肥鱼干饭记")]
 [assembly: System.Reflection.AssemblyDescription("本地 Token 用量与钓鱼挂件")]
-[assembly: System.Reflection.AssemblyVersion("0.20.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("0.20.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.21.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("0.21.0.0")]
 
 namespace Pulse {
     // WinForms hosts the tray. Reuse the exact WPF atlas and rounded type

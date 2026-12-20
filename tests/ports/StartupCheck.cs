@@ -23,11 +23,20 @@ partial class LiveWidget {
         Require(current()==first && win.OwnedWindows.Count==1,"single reminder");
         Wait(245);
         var page=(Canvas)((Viewbox)first.Content).Child;
+        var description=AutomationProperties.GetHelpText(first);
+        foreach(var expected in new[]{"1,000 万 Token","去钓鱼","30 分钟","长按饭桶","鱼筐","金币","禁止商用","星月夜Shy"})
+            Require(description.Contains(expected),"startup guide and credit: "+expected);
         Func<int,ButtonBase> key=i=>(ButtonBase)page.Children[i+1];
         string[] labels={"星月夜Shy 的 B 站","GitHub 仓库","不再提醒","我知道了","关闭"};
         for(int i=0;i<labels.Length;i++){
             var button=key(i);
             Require(AutomationProperties.GetName(button)==labels[i] && button.Focusable,"control "+i);
+            var box=new Rect(Canvas.GetLeft(button),Canvas.GetTop(button),button.Width,button.Height);
+            Require(new Rect(0,0,page.Width,page.Height).Contains(box),"visible target "+i);
+            for(int j=0;j<i;j++){
+                var other=key(j);
+                Require(!box.IntersectsWith(new Rect(Canvas.GetLeft(other),Canvas.GetTop(other),other.Width,other.Height)),"distinct target "+i);
+            }
             var p=new Point(Canvas.GetLeft(button)+button.Width/2,Canvas.GetTop(button)+button.Height/2);
             DependencyObject hit=(DependencyObject)page.InputHitTest(p);
             while(hit!=null && hit!=button)hit=VisualTreeHelper.GetParent(hit);
@@ -51,6 +60,7 @@ partial class LiveWidget {
         Set(first,"OpenLink",new Action<string>(s=>{throw new InvalidOperationException("no browser");}));
         Call(key(1),"OnClick");
         Require(first.IsVisible && !File.Exists(flag),"browser failure");
+        capture("startup-error");
         Call(key(3),"OnClick");
         Require(current()==null && !File.Exists(flag),"ordinary dismissal");
         W("Restore");Require(current()==null,"no duplicate on restore");

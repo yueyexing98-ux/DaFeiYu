@@ -1,0 +1,50 @@
+{
+  "name": "dsh-plugin-dafeiyu",
+  "version": "0.21.0",
+  "description": "Plan fishing trips with token counts, check saved rice and catches, and restore the DaFeiYu desktop companion from the tray.",
+  "author": {
+    "name": "星月夜Shy",
+    "url": "https://space.bilibili.com/1668680184"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/yueyexing98-ux/DaFeiYu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yueyexing98-ux/DaFeiYu.git",
+    "directory": "plugins/dafeiyu"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "大肥鱼",
+    "大肥鱼干饭记",
+    "DaFeiYu",
+    "token usage",
+    "Token 用量",
+    "米饭",
+    "干饭记",
+    "钓鱼",
+    "桌宠",
+    "desktop companion"
+  ],
+  "icon": "./assets/rice.png",
+  "type": "module",
+  "main": "./index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "assets/rice.png",
+    "skills/dafeiyu/SKILL.md",
+    "skills/dafeiyu/scripts/*",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.4 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

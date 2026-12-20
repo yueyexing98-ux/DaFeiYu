@@ -1,0 +1,27 @@
+{
+  "name": "dafeiyu",
+  "version": "0.21.0",
+  "description": "大肥鱼干饭记 · 查询本机米饭、鱼获和金币，按 Token 试算钓鱼时间和收益，唤回隐藏的桌宠。",
+  "author": {
+    "name": "yueyexing98-ux",
+    "url": "https://github.com/yueyexing98-ux/DaFeiYu"
+  },
+  "homepage": "https://github.com/yueyexing98-ux/DaFeiYu",
+  "repository": "https://github.com/yueyexing98-ux/DaFeiYu",
+  "license": "LicenseRef-DaFeiYu-NC-Attribution-1.0",
+  "keywords": [
+    "大肥鱼",
+    "大肥鱼干饭记",
+    "DaFeiYu",
+    "token usage",
+    "钓鱼",
+    "桌宠",
+    "desktop companion"
+  ],
+  "displayName": "大肥鱼干饭记",
+  "icon": "./assets/rice.png",
+  "documentationUrl": "https://github.com/yueyexing98-ux/DaFeiYu/tree/main/plugins/dafeiyu",
+  "supportUrl": "https://github.com/yueyexing98-ux/DaFeiYu/issues",
+  "privacyPolicyUrl": "https://github.com/yueyexing98-ux/DaFeiYu/blob/main/docs/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/yueyexing98-ux/DaFeiYu/blob/main/LICENSE"
+}

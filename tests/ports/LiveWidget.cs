@@ -106,6 +106,9 @@ partial class LiveWidget : IDisposable {
             Console.WriteLine("tick {0} ms +{1} tier {2} showers {3}",watch.ElapsedMilliseconds,increments[i],tier+1,count);
             Require(tier==i && Is("RiceFalling") && (double)Get(face,"PendingRice")>0 && (i==0 || count>=2),"tier and overlap");
         }
+        // The visible shower starts when the async read finishes. Three poll
+        // ticks need not span three seconds measured from that completion.
+        long showerReceived=watch.ElapsedMilliseconds;
         int turns=stamps.Count;
         File.AppendAllText(file,Entry(n));
         WaitUntil(()=>stamps.Count>turns && !(bool)Get(win,"pending"),2500,"duplicate");
@@ -118,7 +121,9 @@ partial class LiveWidget : IDisposable {
         var stamp=File.GetLastWriteTimeUtc(Path.Combine(dir,"stats-v2.json"));
         turns=stamps.Count;
         WaitUntil(()=>stamps.Count>turns && !(bool)Get(win,"pending"),2500,"retry partial");
-        Require(stamp==File.GetLastWriteTimeUtc(Path.Combine(dir,"stats-v2.json")) && !Is("RiceFalling") && Math.Abs((double)Get(face,"BucketAmount")-n/1e7)<1e-8,"cache rewrite / rain not drained");
+        Require(stamp==File.GetLastWriteTimeUtc(Path.Combine(dir,"stats-v2.json")),"unchanged half-line rewrote cache");
+        WaitUntil(()=>!Is("RiceFalling"),(int)Math.Max(0,3100-(watch.ElapsedMilliseconds-showerReceived)),"shower exceeded 3.1 seconds");
+        Require(Math.Abs((double)Get(face,"BucketAmount")-n/1e7)<1e-8,"settled bucket amount");
         File.AppendAllText(file,add.Substring(add.Length-4));
         WaitUntil(()=>Usage==n+77000,2500,"finish line");
         Require(Is("RiceFalling") && (int)Get(face,"RainTier")==4 && (int)Get(Get(face,"Data"),"Errors")==0,"recovered");

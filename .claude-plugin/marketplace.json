@@ -1,0 +1,16 @@
+{
+  "name": "shy-plugins",
+  "metadata": {
+    "description": "星月夜Shy 的大肥鱼干饭记桌面技能"
+  },
+  "owner": {
+    "name": "yueyexing98-ux"
+  },
+  "plugins": [
+    {
+      "name": "dafeiyu",
+      "source": "./plugins/dafeiyu",
+      "description": "按 Token 试算钓鱼收益，查询大肥鱼的米饭和鱼获，唤回挂件。"
+    }
+  ]
+}

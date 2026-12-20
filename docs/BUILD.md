@@ -58,6 +58,42 @@ python -B scripts/pack-source.py
 - `reviews/10-celui/render.ps1` 的 `-Plate` 接受 `fittings`、`ships` 或 `tokens`。`reviews/12-atlas/render.ps1` 生成鱼获图集。构建 Windows 应用后，可在 Windows PowerShell 5.1 中运行同目录的 `catalog.ps1` 和 `export.ps1`，预览和单张插画保存在 `artifacts/atlas/`。
 - 音频来源和处理方式见[音频声明](../src/audio/CREDITS.md)及 `scripts/prepare-audio.py`。字体子集来源与重建工具见[第三方声明](../THIRD_PARTY_NOTICES.md)和 `scripts/subset-font.py`。
 
+## 三端插件
+
+插件源位于 `plugins/dafeiyu`。两个根级市场清单供从源码测试，正式收录分别走各平台流程。技能使用 Node.js 内置模块，不需要安装其他运行时包。若需生成离线 HTML 版说明，可在本地打包环境预装 `markdown-it-py`。缺少它时仍保留 Markdown 原文。
+
+```sh
+python -B tests/check-balance.py
+node --test tests/plugin.test.mjs
+python -B scripts/pack-plugins.py
+```
+
+数值确有变化时，先更新数值表并执行 `python -B tests/check-balance.py --sync-plugin`。打包前确认 `plugins/dafeiyu/LICENSE` 与根目录一致。生成 DSH 索引需在已提交且插件与该提交一致的工作树中执行 `python -B scripts/pack-plugins.py --commit HEAD`。只有对应哈希已在 GitHub 公开后，索引才可供他人安装。
+
+在独立测试配置中可将当前仓库作为本地市场，避免改动日常使用的客户端。Codex 使用 `CODEX_HOME`，Claude Code 使用 `CLAUDE_CONFIG_DIR`，DSH 使用 `DSH_HOME`。不要直接向这些目录复制个人存档。以下在源码根目录执行，DSH 示例需先产出上面的资料包。
+
+```sh
+codex plugin marketplace add .
+codex plugin add dafeiyu@shy-plugins
+codex plugin list -m shy-plugins
+claude plugin validate plugins/dafeiyu --profile directory --strict
+claude plugin marketplace add .
+claude plugin install dafeiyu@shy-plugins
+claude plugin list
+dsh plugin --profile headless add ./dist/DaFeiYu-0.21.0-submission/DSH/dsh-plugin-dafeiyu-0.21.0.tgz
+dsh --profile headless --dump-config
+```
+
+检查加载的技能能回答「2,500 万 Token 够大肥鱼钓多久」。用完后，在同一测试配置执行下面的命令。
+
+```sh
+codex plugin remove dafeiyu@shy-plugins
+codex plugin marketplace remove shy-plugins
+claude plugin uninstall dafeiyu@shy-plugins
+claude plugin marketplace remove shy-plugins
+dsh plugin --profile headless remove dsh-plugin-dafeiyu
+```
+
 ## 发布检查
 
 1. 复核[第三方声明](../THIRD_PARTY_NOTICES.md)和[上游素材范围](../src/whale/ASSET_LICENSE.md)，确认角色相关权利。

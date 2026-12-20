@@ -1,0 +1,20 @@
+{
+  "name": "shy-plugins",
+  "interface": {
+    "displayName": "星月夜Shy"
+  },
+  "plugins": [
+    {
+      "name": "dafeiyu",
+      "source": {
+        "source": "local",
+        "path": "./plugins/dafeiyu"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

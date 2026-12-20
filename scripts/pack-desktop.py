@@ -154,7 +154,7 @@ def mac(folder, rid):
         "CFBundleName":"DaFeiYu", "CFBundleDisplayName":"大肥鱼干饭记",
         "CFBundleIdentifier":"local.dafeiyu.desktop", "CFBundleExecutable":"DaFeiYu",
         "CFBundlePackageType":"APPL", "CFBundleSignature":"????",
-        "CFBundleVersion":"20", "CFBundleShortVersionString":"0.20.0",
+        "CFBundleVersion":"21", "CFBundleShortVersionString":"0.21.0",
         "CFBundleIconFile":"DaFeiYu.icns", "CFBundleDevelopmentRegion":"zh_CN",
         "LSMinimumSystemVersion":"15.0", "LSUIElement":True,
         "NSHighResolutionCapable":True, "NSPrincipalClass":"NSApplication",

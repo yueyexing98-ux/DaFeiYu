@@ -1,0 +1,63 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dafeiyu",
+  "version": "0.21.0",
+  "description": "Plan fishing trips with token counts, check saved rice and catches, and restore the DaFeiYu desktop companion from the tray.",
+  "author": {
+    "name": "星月夜Shy",
+    "url": "https://space.bilibili.com/1668680184"
+  },
+  "homepage": "https://github.com/yueyexing98-ux/DaFeiYu",
+  "repository": "https://github.com/yueyexing98-ux/DaFeiYu",
+  "license": "LicenseRef-DaFeiYu-NC-Attribution-1.0",
+  "keywords": [
+    "大肥鱼",
+    "大肥鱼干饭记",
+    "DaFeiYu",
+    "token usage",
+    "钓鱼",
+    "桌宠",
+    "desktop companion"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "onboardingSkill": "./skills/dafeiyu/SKILL.md",
+      "interface": {
+        "displayName": "DaFeiYu 大肥鱼干饭记",
+        "shortDescription": "Plan trips with token usage",
+        "longDescription": "Estimate how many bowls of rice and fishing minutes your token usage earns. Compare six rods and look up prices for 68 catches. On your computer, ask to check saved rice, catches and coins or bring back a hidden DaFeiYu widget. Calculations work without a save. Local actions use Node.js 18 or later. The animated desktop widget is a separate download for Windows, macOS or Linux. The skill reads local game totals only when requested and never opens chat logs.",
+        "developerName": "星月夜Shy",
+        "category": "Productivity",
+        "capabilities": [
+          "Estimate rice, fishing time and coins",
+          "Look up fish prices",
+          "Check local progress",
+          "Restore a hidden desktop widget"
+        ],
+        "websiteURL": "https://github.com/yueyexing98-ux/DaFeiYu",
+        "supportURL": "https://github.com/yueyexing98-ux/DaFeiYu/issues",
+        "privacyPolicyURL": "https://github.com/yueyexing98-ux/DaFeiYu/blob/main/docs/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/yueyexing98-ux/DaFeiYu/blob/main/LICENSE",
+        "defaultPrompt": [
+          "How long can DaFeiYu fish with 25 million tokens?",
+          "Check my saved rice and catches in DaFeiYu.",
+          "Bring my hidden DaFeiYu widget back."
+        ],
+        "brandColor": "#245D5C",
+        "brandColorDark": "#A2CFCA",
+        "composerIcon": "./assets/rice.png",
+        "logo": "./assets/rice.png"
+      },
+      "publication": {
+        "release_notes": "Initial desktop skill for local progress checks, fishing estimates, fish prices and tray recovery.",
+        "translations": {
+          "zh-CN": {
+            "subtitle": "用 Token 攒米饭，陪大肥鱼出海钓鱼",
+            "description": "把 Token 用量换算成米饭和钓鱼时间，比较六档鱼竿的预期收益，查询 68 种鱼获的售价。可以按需查看本机存档里的米饭、鱼获和金币，或唤回隐藏的大肥鱼。试算无需存档。本地命令需要 Node.js 18 或更高版本，动画挂件需单独下载，支持 Windows、macOS 和 Linux。技能不读取聊天日志。"
+          }
+        }
+      }
+    }
+  }
+}

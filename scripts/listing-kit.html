@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>大肥鱼干饭记 · 目录送审资料</title>
+<link rel="icon" href="assets/rice.png">
+<style>
+:root{--ink:#263956;--sea:#245d5c;--soft:#4c6177;--border:#ccd9dd;--paper:#fffaf1;--amber:#824919}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#ecf2f5;font:15px/1.7 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+main{max-width:1120px;padding:27px 36px 38px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,32px);line-height:1.28;letter-spacing:.03em}
+a{color:var(--sea);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#8b4c24}
+a:focus-visible,button:focus-visible{outline:3px solid #168880;outline-offset:4px}
+header,nav,.brand,.row,footer{display:flex;align-items:center;gap:14px}
+header,footer{justify-content:space-between;flex-wrap:wrap}
+header img{width:58px}
+header small{letter-spacing:.08em;color:var(--soft)}
+mark{color:var(--amber);background:#fff2d6;border:1px solid #dec08b;border-radius:24px;padding:5px 15px;font-weight:600;font-size:14px}
+.strip{width:100%;display:block;padding:10px 0 13px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #a4b8c2;border-radius:21px;box-shadow:0 4px #cedcdf;background:#fffdf9;overflow:hidden}
+article{display:flex;flex-direction:column;padding:22px 24px;min-width:0}
+article+article{border-left:1px solid var(--border)}
+kbd{font:600 12px/1.7 Consolas,monospace;letter-spacing:.06em;color:var(--sea)}
+h2{font-size:22px;line-height:1.35;padding:3px 0 10px}
+article p{font-size:14px;color:var(--soft);margin-bottom:15px}
+nav{margin-top:auto;flex-wrap:wrap;font-size:14px;gap:12px}
+.button{display:inline-block;color:#fffaf1;background:var(--sea);padding:7px 14px;border:1px solid #254154;border-radius:11px;box-shadow:0 2px #203746;text-decoration:none;font-weight:600}
+.button:hover{background:#347571;color:white}
+article>a{font-size:13px;margin-top:12px;align-self:flex-start}
+section{margin-top:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px}
+h3{font-size:18px;margin-bottom:8px}
+.row{font-size:14px;gap:10px;border-bottom:1px solid var(--border);padding:6px 0}
+.row span{flex:0 0 65px;color:var(--soft)}
+.row code{overflow-wrap:anywhere;font:14px/1.4 Consolas,monospace}
+button{font:inherit;font-size:13px;color:var(--sea);background:#fbfffe;border:1px solid #a5bdbc;border-radius:8px;padding:3px 9px;cursor:pointer;white-space:nowrap;margin-left:auto}
+button:hover{background:#daeee7}
+.note{background:var(--paper);border:1px solid #dac9af;border-radius:15px;padding:17px 23px}
+ol{padding-left:21px;font-size:14px;margin:0}
+li+li{margin-top:5px}
+details{margin-top:20px;font-size:14px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--sea);font-weight:600}
+details img{max-width:min(100%,404px);display:block;margin-top:12px}
+footer{margin-top:26px;padding-top:17px;font-size:13px;border-top:1px solid var(--border);color:var(--soft)}
+footer nav{font-size:13px;gap:16px;margin:0}
+#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:12px;padding:9px 18px}
+#notice:empty{display:none}
+@media(max-width:890px){main{padding:22px 18px}.board,section{grid-template-columns:1fr}article+article{border-left:0;border-top:1px solid var(--border)}section{gap:20px}article{padding:18px 20px}.strip{margin:15px 0}}
+@media(max-width:470px){.brand{gap:9px}.brand img{width:46px}mark{font-size:12px;padding:3px 12px}nav{gap:10px}.row code{font-size:12px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="brand"><img src="assets/rice.png" alt=""><div><h1>大肥鱼干饭记</h1>
+<small>星月夜Shy　/　目录送审资料　v@@VERSION@@</small></div></div>
+<mark>本地候选版 · 尚未提交</mark>
+</header>
+<img class="strip" src="docs/modes.png" alt="大肥鱼在甲板钓鱼、在船舱休息和作为桌宠的画面">
+<div class="board">
+<article>
+<kbd>01　/　OPENAI</kbd><h2>Codex</h2>
+<p>选择 Skills only，上传下方专用 ZIP。技能需要本地执行，提交前请核对已验证的开发者身份。</p>
+<nav><a class="button" href="Codex/DaFeiYu-Codex-@@VERSION@@.zip" download>获取送审 ZIP</a><a href="docs/listing/CODEX.md">填写指南</a></nav>
+<a href="https://platform.openai.com/plugins" target="_blank" rel="noopener">打开 OpenAI 门户 ↗</a>
+</article>
+<article>
+<kbd>02　/　ANTHROPIC</kbd><h2>Claude Code</h2>
+<p>选择 Plugin bundle，填入下方 GitHub 仓库与子目录。门户读取已推送的代码。ZIP 仅供本地预览。</p>
+<nav><a class="button" href="docs/listing/CLAUDE.md">查看表单文案</a><a href="Claude-Code/DaFeiYu-Claude-Code-@@VERSION@@.zip" download>预览包</a></nav>
+<a href="https://claude.ai/directory/manage" target="_blank" rel="noopener">打开 Claude 门户 ↗</a>
+</article>
+<article>
+<kbd>03　/　DEEPSEEK HARNESS</kbd><h2>DSH</h2>
+<p>当前没有预置的第三方索引。用户需先添加索引源才能搜索。已备好安装包和给维护者的咨询稿。</p>
+<nav><a class="button" href="DSH/dsh-plugin-dafeiyu-@@VERSION@@.tgz" download>获取 DSH 包</a><a href="docs/listing/DSH.md">索引与咨询稿</a></nav>
+<a href="https://github.com/deepseek-ai/deepseek-harness/discussions" target="_blank" rel="noopener">打开维护者讨论区 ↗</a>
+</article>
+</div>
+<section>
+<div><h3>常用表单字段</h3>
+<div class="row"><span>仓库</span><code>yueyexing98-ux/DaFeiYu</code><button type="button">复制</button></div>
+<div class="row"><span>插件路径</span><code>plugins/dafeiyu</code><button type="button">复制</button></div>
+<div class="row"><span>中文简介</span><code>用 Token 攒米饭，陪大肥鱼出海钓鱼</code><button type="button">复制</button></div>
+<div class="row"><span>英文简介</span><code>Plan trips with token usage</code><button type="button">复制</button></div>
+</div>
+<div class="note"><h3>提交前请确认</h3><ol>
+<li>先公开候选代码与隐私说明，再核对插件目录、许可和支持链接均可访问。</li>
+<li>桌面动画需单独下载。新版弹窗随桌面程序提供，安装技能不会自动运行挂件。</li>
+<li>由作者本人确认账号、联系邮箱和平台分发条款。保留非商业许可及署名。</li>
+</ol></div>
+</section>
+<details><summary>查看启动弹窗及 DSH 索引信息</summary><p>@@REVISION@@</p>
+<p>索引仅供复核。推送该提交并验证公开可访问后再分发，变基或合并后请重新核对提交。</p>
+<img src="docs/startup.png" alt="带有攒米饭、去钓鱼、赚金币说明的启动弹窗"></details>
+<footer><span>大肥鱼干饭记　·　禁止商用，二创须署名星月夜Shy</span>
+<nav><a href="docs/listing/README.md">总清单</a><a href="docs/listing/REVIEW.md">审核用例</a><a href="docs/PRIVACY.md">隐私说明</a><a href="SHA256SUMS.txt">文件校验</a></nav></footer>
+</main><output id="notice" role="status"></output>
+<script>
+const statusBox = document.querySelector('#notice')
+let timer
+for (const button of document.querySelectorAll('.row button')) {
+  const code = button.previousElementSibling
+  button.setAttribute('aria-label', '复制' + code.previousElementSibling.textContent)
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      statusBox.textContent = '已复制' + code.previousElementSibling.textContent
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(code)
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      statusBox.textContent = '文本已选中，请用系统快捷键复制'
+    }
+    clearTimeout(timer)
+    timer = setTimeout(() => { statusBox.textContent = '' }, 2100)
+  }
+}
+</script>
+</body>
+</html>

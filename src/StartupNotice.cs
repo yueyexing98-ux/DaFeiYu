@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
@@ -12,17 +13,22 @@ namespace Pulse {
         internal const string ProjectUrl="https://github.com/yueyexing98-ux/DaFeiYu";
         internal const string Title="大肥鱼干饭记";
         internal const string Intro="免费使用，源码已在 GitHub 公开。";
+        internal static readonly string Rice="每用 "+(Snapshot.Capacity/10000).ToString("N0",CultureInfo.InvariantCulture)+" 万 Token，攒一碗白米饭。";
+        internal static readonly string Fishing="点右下角「去钓鱼」，每碗钓 "+(Fishery.Duration/TimeSpan.TicksPerMinute)+" 分钟。";
+        internal const string Feed="默认自动吃饭，也可长按饭桶拖饭投喂。";
+        internal const string Trade="点鱼筐卖鱼，用金币换鱼竿、换船。";
         internal const string Terms="欢迎分享、学习和二创，禁止商用。";
         internal const string Credit="发布二创时，请注明原作者「星月夜Shy」。";
         internal const string Paid="如果你花钱买了这款挂件，方便的话，";
         internal const string Contact="请在 B 站私信告诉我购买渠道。谢谢你！";
-        internal const string Description=Intro+Terms+Credit+Paid+Contact;
+        internal static readonly string Description=Intro+Rice+Fishing+Feed+Trade+Terms+Credit+Paid+Contact;
         internal const int Author=0,Project=1,Skip=2,Done=3,Close=4;
         internal static readonly string[] Labels={"星月夜Shy 的 B 站","GitHub 仓库","不再提醒","我知道了","关闭"};
-        internal const double Width=404,Height=318;
+        internal const double Width=404,Height=446;
+        internal const double LinksY=Height-114,ActionsY=Height-58;
         internal static readonly Rect[] Targets={
-            new Rect(26,204,171,39),new Rect(207,204,171,39),
-            new Rect(23,260,116,40),new Rect(259,260,119,40),new Rect(347,15,40,40)
+            new Rect(26,LinksY,171,39),new Rect(207,LinksY,171,39),
+            new Rect(23,ActionsY,116,40),new Rect(259,ActionsY,119,40),new Rect(347,15,40,40)
         };
         internal int Hover=-1,Focus=-1;
         internal bool Muted;
@@ -122,6 +128,18 @@ namespace Pulse {
             Shape("M-4,4 L4,-4 M-3,-4 H4 V3",UiSea,1.65);
             g.Pop();
         }
+        void WelcomeGuide(){
+            RiceIcon(new Point(41,117),24);
+            Emblem(Symbol.Rod,41,152,28);
+            Coin(41,196,11);
+            Text("攒米饭",62,117,14.6,UiSea,bold);
+            Text("去钓鱼",62,151,14.6,UiSea,bold);
+            Text("赚金币",62,196,14.6,UiSea,bold);
+            FitLabel(StartupNotice.Rice,117,117,14.4,262,UiInk,medium);
+            FitLabel(StartupNotice.Fishing,117,151,14.4,262,UiInk,medium);
+            FitLabel(StartupNotice.Feed,117,171,13.3,262,UiSoft,regular);
+            FitLabel(StartupNotice.Trade,117,196,14.4,262,UiInk,medium);
+        }
         internal void PaintNotice(DrawingContext dc,StartupNotice note){
             var prior=g;g=dc;
             try{
@@ -132,20 +150,26 @@ namespace Pulse {
                 FitLabel(StartupNotice.Intro,104,63,14.25,260,UiSea,medium);
                 UiClose(367,35,note.Hover==StartupNotice.Close);
                 UiDivider(28,92,376);
-                FitLabel(StartupNotice.Terms,29,113,15.4,347,UiInk,medium);
-                FitLabel(StartupNotice.Credit,29,135,15.4,347,UiInk,medium);
-                FitLabel(StartupNotice.Paid,29,166,15,347,UiSoft,regular);
-                FitLabel(StartupNotice.Contact,29,188,15,347,UiSoft,regular);
+                WelcomeGuide();
+                UiDivider(28,220,376);
+                double links=StartupNotice.LinksY;
+                FitLabel(StartupNotice.Terms,29,links-91,15.4,347,UiInk,medium);
+                FitLabel(StartupNotice.Credit,29,links-69,15.4,347,UiInk,medium);
+                FitLabel(StartupNotice.Paid,29,links-38,15,347,UiSoft,regular);
+                FitLabel(StartupNotice.Contact,29,links-16,15,347,UiSoft,regular);
                 NoticeLink(StartupNotice.Author,note);NoticeLink(StartupNotice.Project,note);
-                if(note.Error!=null)FitLabel(note.Error,202,251,12.6,346,UiRed,medium,.5);
+                if(note.Error!=null)FitLabel(note.Error,202,links+47,12.6,346,UiRed,medium,.5);
                 bool skip=note.Hover==StartupNotice.Skip;
-                Box(29,270,18,18,5,B(note.Muted?UiSea:skip?"DAECE1":"FFFDF3"),skip?UiSea:UiSoft);
-                if(note.Muted)Shape("M33,279 L36.5,282.5 L43,275",UiCream,2.1);
-                Text(StartupNotice.Labels[StartupNotice.Skip],55,279,14.5,skip?UiSea:UiSoft,medium);
+                double y=StartupNotice.ActionsY+19;
+                Box(29,y-9,18,18,5,B(note.Muted?UiSea:skip?"DAECE1":"FFFDF3"),skip?UiSea:UiSoft);
+                if(note.Muted){
+                    At(38,y);Shape("M-5,0 L-1.5,3.5 L5,-4",UiCream,2.1);g.Pop();
+                }
+                Text(StartupNotice.Labels[StartupNotice.Skip],55,y,14.5,skip?UiSea:UiSoft,medium);
                 var done=StartupNotice.Targets[StartupNotice.Done];
                 bool hot=note.Hover==StartupNotice.Done;
                 KeyCap(done,true,hot,15);
-                Text(StartupNotice.Labels[StartupNotice.Done],done.X+done.Width/2,hot?278:279,15.8,UiCream,bold,.5);
+                Text(StartupNotice.Labels[StartupNotice.Done],done.X+done.Width/2,hot?y-1:y,15.8,UiCream,bold,.5);
                 if(note.Focus>=0){
                     var r=StartupNotice.Targets[note.Focus];
                     g.DrawRoundedRectangle(null,Stroke(B(UiBlue),1.6),new Rect(r.X-1,r.Y-1,r.Width+2,r.Height+2),11,11);
