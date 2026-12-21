@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-dafeiyu",
-  "version": "0.21.0",
-  "description": "Plan fishing trips with token counts, check saved rice and catches, and restore the DaFeiYu desktop companion from the tray.",
+  "version": "0.22.0",
+  "description": "大肥鱼干饭记 · 安装后首次启用即打开钓鱼桌宠。Windows x64 随包附带，macOS 和 Linux 自动获取并校验。输入 /dafeiyu 重新打开。",
   "author": {
     "name": "星月夜Shy",
     "url": "https://space.bilibili.com/1668680184"
@@ -37,7 +37,11 @@
     "skills/dafeiyu/SKILL.md",
     "skills/dafeiyu/scripts/*",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "dsh/*.mjs",
+    "dsh/release.json",
+    "dsh/DaFeiYu-win-x64.zip",
+    "dsh/README.md"
   ],
   "engines": {
     "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.4 <0.4.0-0"

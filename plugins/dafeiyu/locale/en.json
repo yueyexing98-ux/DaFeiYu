@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DaFeiYu",
-    "description": "Plan fishing trips with token counts, check saved rice and catches, and restore the DaFeiYu desktop companion from the tray.",
-    "detail": "README.md"
+    "description": "The desktop fishing companion opens on first activation. Windows x64 included. macOS and Linux fetch a verified release. Type /dafeiyu to reopen.",
+    "detail": "dsh/README.md"
   }
 }

@@ -1,7 +1,7 @@
-// DSH's provider reads the same instructions that the other desktop clients load.
-// No file discovery, polling, launch or account registration happens on install.
+// Only DSH loads this entry. The other clients use the standalone skill.
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { attachDesktop } from './dsh/desktop.mjs'
 
 export const name = 'dafeiyu'
 export const inject = ['skills']
@@ -18,6 +18,7 @@ const skill = {
 }
 
 export function apply(ctx) {
+  attachDesktop(ctx)
   ctx.skills.registerProvider(() => ({
     name,
     async list() {
@@ -26,7 +27,13 @@ export function apply(ctx) {
     async get() {
       const markdown = await readFile(locator, 'utf8')
       const content = markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trimStart()
-      return { ...skill, content }
+      const note = ctx.get?.('profileContext')?.name === 'desktop'
+        ? '\n\n## DSH Desktop\nThe desktop plugin opens the companion on first activation. ' +
+          'For installation, reopening or retrying, tell the user to type /dafeiyu directly in the DSH chat. ' +
+          'For status use /dafeiyu status. No manual download is required. These are DSH slash commands, not shell commands. ' +
+          'Never run the launcher module yourself. The manual download instructions above apply to standalone users.'
+        : ''
+      return { ...skill, content: content + note }
     }
   }))
 }

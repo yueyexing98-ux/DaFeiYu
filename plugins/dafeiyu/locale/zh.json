@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "大肥鱼干饭记",
-    "description": "按 Token 试算钓鱼时间与收益，查询鱼价和本机进度，唤回藏进托盘的大肥鱼。",
-    "detail": "README.md"
+    "description": "安装后首次启用即打开钓鱼桌宠。Windows x64 随包附带，macOS 和 Linux 自动获取并校验。输入 /dafeiyu 重新打开。",
+    "detail": "dsh/README.md"
   }
 }

@@ -1,0 +1,40 @@
+{
+  "version": "0.21.0",
+  "targets": {
+    "linux-arm64": {
+      "file": "DaFeiYu-linux-arm64.tar.gz",
+      "size": 61406080,
+      "sha256": "1d78a1159a7ffa0124eb9b185ae1dee72151fa9ba224ee6ccbfdefacec9c44f0",
+      "count": 240,
+      "tree": "073d294abb977256ce496f96d5bf6c7126e057a802c7ae7a74877a2f6f9d40ee"
+    },
+    "linux-x64": {
+      "file": "DaFeiYu-linux-x64.tar.gz",
+      "size": 64052474,
+      "sha256": "d40078dd6d500b4ef9bda8bbf368d54cb9bb69876d5d1954ca2fa25d3d567f99",
+      "count": 240,
+      "tree": "51b49cfef4fabaa5b2266143586d7ba39ccb2cc8f21bab588b35c0a43eb9d50b"
+    },
+    "osx-arm64": {
+      "file": "DaFeiYu-osx-arm64.zip",
+      "size": 62381597,
+      "sha256": "976bb0a7301e5d1f56fa7f51571b6efa889f47f5db9af8e9a7afa7d131404573",
+      "count": 27,
+      "tree": "4feffd041bcd82646962d5090f6405e9e12b7a891e35d9b88ffdc88efe7033b3"
+    },
+    "osx-x64": {
+      "file": "DaFeiYu-osx-x64.zip",
+      "size": 64244685,
+      "sha256": "4c5ed2edce9df0b22b81d150340bcb9b7d0c7f7c3695042a05b68f842dc08b6c",
+      "count": 27,
+      "tree": "52be332af2a38e33eb512bbe9c7b227aa0fb24b9c8c0dd7bba154d547cf1be50"
+    },
+    "win-x64": {
+      "file": "DaFeiYu-win-x64.zip",
+      "size": 19779746,
+      "sha256": "bcb2568dca8f82565698ed563f0d2a6ee1636da8890e72633b51d4b9a3f2efd8",
+      "count": 15,
+      "tree": "9c3c7e130678958aaadd0c037f61cda7e1d24c6f1472dadbd6a659e17ad7b196"
+    }
+  }
+}

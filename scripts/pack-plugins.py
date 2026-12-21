@@ -21,7 +21,8 @@ COMMON = ("LICENSE", "README.md", "assets/rice.png", "skills/dafeiyu/SKILL.md",
           "skills/dafeiyu/scripts/harbor.mjs", "skills/dafeiyu/scripts/rules.json")
 CODEX = COMMON + ("plugin.json", "skills/dafeiyu/agents/openai.yaml")
 CLAUDE = COMMON + (".claude-plugin/plugin.json",)
-DSH = COMMON + ("package.json", "index.js", "cordis.patch.yml", "locale/en.json", "locale/zh.json")
+DSH = COMMON + ("package.json", "index.js", "cordis.patch.yml", "locale/en.json", "locale/zh.json",
+                "dsh/runtime.mjs", "dsh/desktop.mjs", "dsh/release.json", "dsh/README.md")
 FILES = sorted(set(CODEX + CLAUDE + DSH))
 PROJECT = "https://github.com/yueyexing98-ux/DaFeiYu"
 
@@ -94,23 +95,37 @@ def player_package(files, dsh_package, version, folder):
     print(f"PASS {len(package)} files for players. {dest.name} ({len(blob)} bytes)")
 
 
-def tarball(files):
+def tarball(files, desktop_dir):
+    entries = {name: files[name] for name in DSH}
+    entries["README.md"] = files["dsh/README.md"]
+    # Only offline DSH distributions embed an archive. Never add executables
+    # to the source tree or the directory uploads for other clients.
+    if desktop_dir:
+        release = json.loads(files["dsh/release.json"])
+        spec = release["targets"]["win-x64"]
+        require(spec["file"] == "DaFeiYu-win-x64.zip", "Desktop filename")
+        path = desktop_dir / spec["file"]
+        require(path.is_file() and not path.is_symlink(), "Missing Windows release")
+        payload = path.read_bytes()
+        require(len(payload) == spec["size"] and hashlib.sha256(payload).hexdigest() == spec["sha256"],
+                "Wrong Windows build for DSH")
+        entries["dsh/" + path.name] = payload
     out = io.BytesIO()
     with gzip.GzipFile(fileobj=out, mode="wb", mtime=0) as gz:
         with tarfile.open(fileobj=gz, mode="w", format=tarfile.USTAR_FORMAT) as tar:
-            for name in sorted(DSH):
+            for name in sorted(entries):
                 info = tarfile.TarInfo("package/" + name)
-                info.size = len(files[name])
-                tar.addfile(info, io.BytesIO(files[name]))
+                info.size = len(entries[name])
+                tar.addfile(info, io.BytesIO(entries[name]))
     out.seek(0)
     with tarfile.open(fileobj=out, mode="r:gz") as tar:
-        require(sorted(tar.getnames()) == ["package/" + f for f in sorted(DSH)], "TGZ inventory")
-        for name in DSH:
-            require(tar.extractfile("package/" + name).read() == files[name], "TGZ content")
+        require(sorted(tar.getnames()) == ["package/" + f for f in sorted(entries)], "TGZ inventory")
+        for name in entries:
+            require(tar.extractfile("package/" + name).read() == entries[name], "TGZ content")
     return out.getvalue()
 
 
-def index(files, commit, timestamp):
+def index(files, commit, timestamp, use_npm=False):
     pkg = json.loads(files["package.json"])
     locale = {k: json.loads(files[f"locale/{k}.json"])["meta"] for k in ("en", "zh")}
     entry = {"name": pkg["name"], "author": pkg["author"]["name"], "homepage": pkg["homepage"],
@@ -122,6 +137,8 @@ def index(files, commit, timestamp):
                            "source": {"type": "git", "url": PROJECT, "commit": commit, "path": FOLDER}}]}
     for field in ("title", "description"):
         entry[field] = {key: value[field] for key, value in locale.items()}
+    if use_npm:
+        entry["versions"][0]["source"] = {"type": "npm", "registry": "https://registry.npmjs.org/"}
     obj = {"format": 1, "title": {"en": "DaFeiYu by Shy", "zh": "星月夜Shy · 大肥鱼干饭记"},
            "plugins": [entry]}
     return (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode()
@@ -129,7 +146,8 @@ def index(files, commit, timestamp):
 
 def validate(files):
     a, b, c = [json.loads(files[key]) for key in ("plugin.json", ".claude-plugin/plugin.json", "package.json")]
-    require(a["version"] == b["version"] == c["version"] and re.fullmatch(r"\d+\.\d+\.\d+", a["version"]), "Version mismatch")
+    require(a["version"] == b["version"] and all(re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"])
+                                                  for manifest in (a, b, c)), "Version mismatch")
     require(a["name"] == b["name"] == "dafeiyu" and c["name"] == "dsh-plugin-dafeiyu", "Plugin names")
     require(files["LICENSE"] == read(ROOT / "LICENSE"), "Plugin license differs from project")
     require(all(v["homepage"] == PROJECT for v in (a, b, c)), "Wrong project URL")
@@ -149,7 +167,7 @@ def validate(files):
     require(len(re.findall(rb"[a-zA-Z]{2,}", files["README.md"])) >= 40, "Claude README length")
     require(not any(k in c for k in ("dependencies", "scripts")) and c["dsh"]["bundle"]["patch"] == "./cordis.patch.yml", "DSH bundle")
     require(all(len(data) < 256 * 1024 for data in files.values()), "Large plugin entry")
-    return a["version"]
+    return a["version"], c["version"]
 
 
 def render_guides(data, page):
@@ -196,15 +214,18 @@ def main():
     parser.add_argument("--commit", help="Local commit to verify and use as the DSH index target")
     parser.add_argument("--published-at", type=int, help="Unix seconds, defaults to Git commit time")
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
+    parser.add_argument("--desktop-dir", type=Path, help="Embed the verified Windows ZIP in the DSH package")
+    parser.add_argument("--npm-index", action="store_true", help="List the published npm version in the DSH index")
     args = parser.parse_args()
     require(args.published_at is None or (args.commit and args.published_at > 0), "Invalid publication time")
+    require(not args.npm_index or (args.commit and args.desktop_dir), "The npm index needs a release commit and desktop bundle")
     files = {name: read(HOME / name) for name in FILES}
-    v = validate(files)
+    skill_version, v = validate(files)
     package = f"DaFeiYu-{v}-submission"
     out = args.out.resolve() / package
-    data = {f"Codex/DaFeiYu-Codex-{v}.zip": archive({p: files[p] for p in CODEX}),
-            f"Claude-Code/DaFeiYu-Claude-Code-{v}.zip": archive({p: files[p] for p in CLAUDE}),
-            f"DSH/dsh-plugin-dafeiyu-{v}.tgz": tarball(files),
+    data = {f"Codex/DaFeiYu-Codex-{skill_version}.zip": archive({p: files[p] for p in CODEX}),
+            f"Claude-Code/DaFeiYu-Claude-Code-{skill_version}.zip": archive({p: files[p] for p in CLAUDE}),
+            f"DSH/dsh-plugin-dafeiyu-{v}.tgz": tarball(files, args.desktop_dir),
             "assets/rice.png": files["assets/rice.png"], "LICENSE": files["LICENSE"]}
     for name in ("docs/startup.png", "docs/modes.png", "docs/PRIVACY.md", "docs/listing/README.md",
                  "docs/listing/CODEX.md", "docs/listing/CLAUDE.md", "docs/listing/DSH.md", "docs/listing/REVIEW.md"):
@@ -213,9 +234,9 @@ def main():
     target = "未指定提交，未生成索引"
     if args.commit:
         commit, timestamp = revision(args.commit)
-        data["DSH/index.json"] = index(files, commit, args.published_at or timestamp)
-        target = "索引引用 " + commit
-    data["index.html"] = page.replace("@@VERSION@@", v).replace("@@REVISION@@", target).encode()
+        data["DSH/index.json"] = index(files, commit, args.published_at or timestamp, args.npm_index)
+        target = ("npm 上的 dsh-plugin-dafeiyu@" + v) if args.npm_index else "索引引用 " + commit
+    data["index.html"] = page.replace("@@VERSION@@", v).replace("@@SKILL_VERSION@@", skill_version).replace("@@REVISION@@", target).encode()
     data["SHA256SUMS.txt"] = "".join(
         hashlib.sha256(body).hexdigest() + "  " + name + "\n" for name, body in sorted(data.items())).encode()
     if out.exists():

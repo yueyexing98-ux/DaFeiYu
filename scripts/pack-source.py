@@ -18,6 +18,8 @@ INCLUDE = (
     "plugins/dafeiyu/skills/dafeiyu/scripts/harbor.mjs", "plugins/dafeiyu/skills/dafeiyu/scripts/rules.json",
     "plugins/dafeiyu/package.json", "plugins/dafeiyu/cordis.patch.yml", "plugins/dafeiyu/index.js",
     "plugins/dafeiyu/locale/en.json", "plugins/dafeiyu/locale/zh.json",
+    "plugins/dafeiyu/dsh/desktop.mjs", "plugins/dafeiyu/dsh/runtime.mjs",
+    "plugins/dafeiyu/dsh/release.json", "plugins/dafeiyu/dsh/README.md", "tests/dsh-desktop.test.mjs",
     "distribution/dsh/index.json", "docs/listing/*.md", "scripts/listing-kit.html", "tests/plugin.test.mjs",
     "docs/*.md", "docs/modes.png", "docs/startup.png", "design/balance/README.md", "design/balance/大肥鱼钓鱼数值表.xlsx",
     "src/*.cs", "src/pulse.ico", "src/whale/LICENSE", "src/whale/ASSET_LICENSE.md",
