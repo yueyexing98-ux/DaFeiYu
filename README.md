@@ -15,10 +15,10 @@
 **DSH 桌面版一键安装**　在「插件 → 添加插件」里粘贴下面的包名，安装并启用。如果客户端提示重启，按提示重启即可。
 
 ```text
-dsh-plugin-dafeiyu
+dsh-plugin-dafeiyu@0.22.1
 ```
 
-当前版本为 [0.22.1](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.1)。如果镜像还没同步，可以选择 npm 官方源，或[下载 GitHub 安装包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/dsh-plugin-dafeiyu-0.22.1.tgz)后从本地添加。[安装指南](docs/PLUGINS.md)也提供了可以直接粘贴的地址。
+上面已指定本次修复版。只填 `dsh-plugin-dafeiyu` 时，请核对版本为 [0.22.1](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.1)。如果镜像还没同步，可以选择 npm 官方源，或[下载 GitHub 安装包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/dsh-plugin-dafeiyu-0.22.1.tgz)后从本地添加。[安装指南](docs/PLUGINS.md)也提供了可以直接粘贴的地址。
 
 打开插件开关会启动大肥鱼，已隐藏到托盘时会把她唤回。关闭开关会保存进度并退出由插件启动的挂件，主竿、自动竿和 Token 计量一起停止。再次启用后接着玩，关闭期间的用量不会补发米饭。
 

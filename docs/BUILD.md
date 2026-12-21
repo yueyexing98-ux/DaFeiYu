@@ -70,7 +70,7 @@ python -B scripts/pack-plugins.py
 
 玩家下载的三端包是 `dist/DaFeiYu-plugins-0.22.1.zip`，包含两份市场清单、插件源、DSH 安装包、说明与许可。另一个 submission 压缩包仅用于目录送审准备。Codex 和 Claude Code 的技能版本仍为 0.21.0。分发前在干净目录中按[玩家指南](PLUGINS.md)验证安装。
 
-发布新的 DSH 配套桌面版时，先分别构建并测试五个桌面包。在仅包含五个归档和 SHA256SUMS.txt 的发行目录上运行 `python -B tests/check-release.py release/dsh-v0.22.1 --write-dsh-manifest`，检查生成的摘要后再打包插件。日常验证不需要写入清单。
+发布新的 DSH 配套桌面版时，先分别构建并测试五个桌面包。在包含五个桌面归档和 SHA256SUMS.txt 的发行目录上运行 `python -B tests/check-release.py release/dsh-v0.22.1 --write-dsh-manifest`，检查生成的摘要后再打包插件。日常验证不需要写入清单。校验器也能读取 GitHub 发布页的合并校验表。若同时下载了源码和插件包，它会一并检查这些附件的摘要。
 
 不传 `--desktop-dir` 会生成轻量包，首次启用从 GitHub 获取对应的桌面程序。重建正式 DSH 包时，将 [0.22.1 配套发行版](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/dsh-v0.22.1) 的 `DaFeiYu-win-x64.zip` 放到 `release/dsh-v0.22.1/`，脚本会根据 `plugins/dafeiyu/dsh/release.json` 核对摘要。若要运行当前平台的真实解压、文件校验和修复测试，请把对应平台的归档也放进去，并将环境变量 `DAFEIYU_TEST_RELEASE` 指向该目录的绝对路径。
 

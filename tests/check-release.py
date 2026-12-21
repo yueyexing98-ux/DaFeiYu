@@ -108,17 +108,30 @@ def inspect(path, windows):
 
 
 def verify(folder, windows):
+    # The public plugin release also lists the source and plugin bundles.
+    # Keep desktop-only builds valid and verify any extra downloads present.
+    version = json.loads((ROOT / "plugins/dafeiyu/package.json").read_text("utf8"))["version"]
+    extras = {"DaFeiYu-source.zip", "DaFeiYu-source.sha256", f"dsh-plugin-dafeiyu-{version}.tgz",
+              f"DaFeiYu-plugins-{version}.zip", f"DaFeiYu-plugins-{version}.sha256"}
     sums = {}
     for line in (folder / "SHA256SUMS.txt").read_text("ascii").splitlines():
         expected, name = line.split("  ", 1)
-        check(name in PACKAGES and name not in sums, f"Unexpected checksum entry: {name}")
+        check(name in PACKAGES | extras and name not in sums and re.fullmatch("[0-9a-f]{64}", expected),
+              f"Unexpected checksum entry: {name}")
         sums[name] = expected
-    check(sums.keys() == PACKAGES, f"Missing checksums: {PACKAGES - sums.keys()}")
-    check({item.name for item in folder.glob("DaFeiYu-*")} == PACKAGES, "Unexpected archive set")
+    check(PACKAGES <= sums.keys(), f"Missing checksums: {PACKAGES - sums.keys()}")
+    present = {p.name for p in folder.iterdir() if p.name.startswith(("DaFeiYu-", "dsh-plugin-dafeiyu-"))}
+    check(PACKAGES <= present <= sums.keys(), "Unexpected archive set")
     result = {}
     for name, expected in sums.items():
         path = folder / name
+        if name not in present:
+            continue
+        check(path.is_file() and not path.is_symlink(), f"Expected a regular file: {name}")
         check(file_digest(path) == expected, f"SHA-256 mismatch: {name}")
+        if name in extras:
+            print(f"PASS {name} (SHA-256)")
+            continue
         result[name] = inspect(path, windows)
         print(f"PASS {name} ({len(result[name])} files)")
     return result

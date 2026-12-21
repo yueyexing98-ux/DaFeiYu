@@ -5,14 +5,14 @@
 打开 **插件 → 添加插件**，粘贴下面的包名，点击安装并启用。如果 DSH 提示重启，按提示重启。
 
 ```text
-dsh-plugin-dafeiyu
+dsh-plugin-dafeiyu@0.22.1
 ```
 
 打开插件开关会启动大肥鱼，已隐藏到托盘时会把她唤回。关闭开关会保存进度并退出由插件启动的挂件，主竿、自动竿和 Token 计量一起停止。再次启用后接着玩，关闭期间的用量不会补发米饭。
 
 从旧版升级时，请先在旧挂件的「更多设置」里点「退出挂件」，再更新插件并重启 DSH。保留存档即可。开关保持开启时，重启 DSH 也会唤回挂件。只退出 DSH 不会自动关闭独立的挂件进程。
 
-核对版本为 [0.22.1](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.1)。需要固定版本时可输入 `dsh-plugin-dafeiyu@0.22.1`。若镜像还没同步或只看到占位版本，请选择 npm 官方源，或在同一位置粘贴下面的 GitHub 地址。网络较慢时，也可以下载这个 TGZ 文件，从本地添加。
+只填 `dsh-plugin-dafeiyu` 也能安装。客户端可能暂时缓存旧版，请核对版本为 [0.22.1](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.1)。若镜像还没同步或只看到占位版本，请选择 npm 官方源，或在同一位置粘贴下面的 GitHub 地址。网络较慢时，也可以下载这个 TGZ 文件，从本地添加。
 
 ```text
 https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/dsh-plugin-dafeiyu-0.22.1.tgz
