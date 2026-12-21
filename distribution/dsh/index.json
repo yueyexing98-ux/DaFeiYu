@@ -31,15 +31,15 @@
       },
       "versions": [
         {
-          "version": "0.21.0",
-          "publishTimestamp": 1797848367,
+          "version": "0.22.0",
+          "publishTimestamp": 1797851524,
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.4 <0.4.0-0"
           },
           "source": {
             "type": "git",
             "url": "https://github.com/yueyexing98-ux/DaFeiYu",
-            "commit": "0a2584fc987a2a3092dba1f4668f9f5923fafbed",
+            "commit": "aabdf8801a048df251c142d76c97f2b7c2f9528f",
             "path": "plugins/dafeiyu"
           }
         }
@@ -49,8 +49,8 @@
         "zh": "大肥鱼干饭记"
       },
       "description": {
-        "en": "Plan fishing trips with token counts, check saved rice and catches, and restore the DaFeiYu desktop companion from the tray.",
-        "zh": "按 Token 试算钓鱼时间与收益，查询鱼价和本机进度，唤回藏进托盘的大肥鱼。"
+        "en": "The desktop fishing companion opens on first activation. Windows x64 included. macOS and Linux fetch a verified release. Type /dafeiyu to reopen.",
+        "zh": "安装后首次启用即打开钓鱼桌宠。Windows x64 随包附带，macOS 和 Linux 自动获取并校验。输入 /dafeiyu 重新打开。"
       }
     }
   ]

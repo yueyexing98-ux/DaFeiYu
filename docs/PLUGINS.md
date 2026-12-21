@@ -1,12 +1,32 @@
-# 大肥鱼干饭记 · 安装配套技能
+# 大肥鱼干饭记 · 安装与卸载
 
-想看大肥鱼钓鱼、累计真实用量或使用桌宠，先到[下载页](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/v0.21.0)选择系统对应的桌面版。想在 Agent 对话里试算钓鱼时间、查鱼价或找回隐藏的挂件，再安装下面的技能。用哪个客户端就装哪个，三个客户端可以共用一份桌面进度。
+## DSH 桌面版一键安装
 
-技能由作者通过 GitHub 分发，尚未进入三个平台的官方目录。执行本地命令需 Node.js 18 或更高版本，无需另外安装 npm 依赖。技能不会自动下载或启动桌面程序，也不会重复计量。
+打开 **插件 → 添加插件**，粘贴下面一行，点击安装并启用。首次启用后大肥鱼会出现在桌面。如果 DSH 提示重启，按提示重启。
+
+```text
+https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/dsh-plugin-dafeiyu-0.22.0.tgz
+```
+
+也可以下载这个文件，选择本地包安装。通过 npm 安装时，请先确认所用源提供 0.22.0，再将下方包名粘贴到同一输入框。若看到占位版本或新版本尚在观察期，可使用上面的 GitHub 地址。
+
+```text
+dsh-plugin-dafeiyu@0.22.0
+```
+
+| 想做什么 | 在 DSH 输入框单独发送 |
+| --- | --- |
+| 打开或唤回大肥鱼 | `/dafeiyu` |
+| 检查安装文件 | `/dafeiyu status` |
+| 退出挂件后重新安装程序，保留存档 | `/dafeiyu repair` |
+
+DSH 插件 0.22.0 配套桌面版 0.21.0。Windows 10/11 x64 程序随正式 TGZ 提供，需系统 tar 和 .NET Framework 4.8。macOS 15+ 和 Linux 的 x64、ARM64 首次启用会从作者的 GitHub 下载对应桌面包，先核对 SHA-256，解压后核对文件再启动。从 Git 源码直接安装时，Windows 也会下载。Windows 包未签名，macOS 包未经公证，系统可能阻止运行。Linux 需要 glibc 和 X11 或 XWayland。
+
+DSH 的命令行、远程或无图形界面环境不会自动打开桌宠。Codex 和 Claude Code 的 0.21.0 版技能可直接试算和查价，需要动画和实时计量时请另行[下载并启动桌面版](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/v0.21.0)。三个客户端共用本机进度。使用技能脚本需要 Node.js 18 或以上。插件由作者分发，尚未进入平台官方目录。
 
 ## 从压缩包安装
 
-下载 [DaFeiYu-plugins-0.21.0.zip](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/v0.21.0/DaFeiYu-plugins-0.21.0.zip)，与[校验值](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/v0.21.0/DaFeiYu-plugins-0.21.0.sha256)核对后完整解压。请保留整个解压目录，包括隐藏的 `.agents` 和 `.claude-plugin`。在包含本说明和 `plugins` 文件夹的目录打开终端，选择对应命令。
+下载 [DaFeiYu-plugins-0.22.0.zip](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/DaFeiYu-plugins-0.22.0.zip)，与[校验值](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/DaFeiYu-plugins-0.22.0.sha256)核对后完整解压。保留隐藏的 `.agents` 和 `.claude-plugin`。在包含本说明和 `plugins` 文件夹的目录打开终端，选择对应命令。
 
 ### Codex
 
@@ -27,7 +47,7 @@ claude plugin install dafeiyu@shy-plugins
 首次运行过 DSH 桌面版后，完全退出它。在终端使用桌面版自带的 `dsh` 命令。npm 版命令行可能无法管理桌面配置。
 
 ```sh
-dsh plugin --profile desktop add ./dsh-plugin-dafeiyu-0.21.0.tgz
+dsh plugin --profile desktop add ./dsh-plugin-dafeiyu-0.22.0.tgz
 ```
 
 重新打开客户端，新建会话，试试问「大肥鱼，2,500 万 Token 能钓多久？」。从空桶算起，会得到两碗米饭，主竿能钓 60 分钟，随机上钩 20 次。
@@ -58,13 +78,15 @@ https://raw.githubusercontent.com/yueyexing98-ux/DaFeiYu/main/distribution/dsh/i
 
 ## 卸载
 
-只运行对应客户端的命令。卸载技能会保留挂件、米饭和游戏进度。若还使用同一市场里的其他插件，请保留市场来源。
+先在挂件里点「更多设置 → 退出挂件」。DSH 可在插件页直接卸载。用命令行时，只运行对应客户端的命令。卸载会保留米饭和游戏进度。若仍使用同一市场里的其他插件，请保留市场来源。
 
 | 客户端 | 卸载技能 | 移除作者市场 |
 | --- | --- | --- |
 | Codex | `codex plugin remove dafeiyu@shy-plugins` | `codex plugin marketplace remove shy-plugins` |
 | Claude Code | `claude plugin uninstall dafeiyu@shy-plugins` | `claude plugin marketplace remove shy-plugins` |
 | DSH 桌面版 | 退出后运行 `dsh plugin --profile desktop remove dsh-plugin-dafeiyu` | 在「发现」中移除添加的自定义索引 |
+
+如需释放程序空间，卸载 DSH 插件后可移除桌面配置下的 `dafeiyu` 目录，默认在 `~/.dsh/profiles/desktop/dafeiyu`。修复时保留的异常副本也在这里，删除前请检查是否有自行添加的文件。存档单独放在 `CodexPulse` 中。
 
 试算和查价不需要存档。查询本人进度时，技能只读取当前电脑的挂件计量记录与存档，摘要会进入本次对话。详见[隐私说明](https://github.com/yueyexing98-ux/DaFeiYu/blob/main/docs/PRIVACY.md)。
 

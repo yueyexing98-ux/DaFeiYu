@@ -1,10 +1,14 @@
 # 大肥鱼干饭记隐私说明
 
-适用于 DaFeiYu 桌面挂件及配套技能 0.21.0。作者为[星月夜Shy](https://space.bilibili.com/1668680184)。
+适用于 DaFeiYu 桌面挂件及 Codex、Claude Code 技能 0.21.0，以及 DSH 插件 0.22.0。作者为[星月夜Shy](https://space.bilibili.com/1668680184)。
 
 ## 安装技能后会发生什么
 
-安装技能不会替你安装挂件、启动常驻进程或为你开启计量。技能不设后台钩子，没有独立账号、广告、分析服务或远程服务器，不要求提供 API 密钥。
+Codex 和 Claude Code 只安装对话技能。DSH 桌面版首次启用时会准备并启动桌面挂件，开始下文所述的本机用量计量。没有 npm 安装脚本、开机自启、大肥鱼账号、广告或分析服务，不要求提供 API 密钥。
+
+DSH 的正式 TGZ 包内包含 Windows x64 桌面版。macOS 和 Linux 在本机没有已校验副本时，从作者的 GitHub Releases 下载固定版本，核对文件大小、SHA-256 和解压内容。直接装 Git 源码时 Windows 也会下载。可执行文件和首次启动标记保存在桌面配置的 `dafeiyu` 目录，默认位于 `~/.dsh/profiles/desktop/dafeiyu`。安装不会自动读取你的游戏进度发送给 Agent。
+
+在 DSH 中，`/dafeiyu` 启动或唤回，`/dafeiyu status` 检查程序文件，`/dafeiyu repair` 重新安装程序并保留有改动的旧副本。这些命令由本机处理，只返回操作结果。以下是向对话技能提问时的处理范围。
 
 | 你发起的操作 | 本机处理的内容 | 返回到当前对话的内容 |
 | --- | --- | --- |
@@ -25,11 +29,11 @@ Codex 可以计入本机已有的用量。其他来源从启用后开始累计�
 
 - 技能脚本及挂件不把对话、计量或存档发送给作者或第三方服务器。脚本结束后不另存查询结果。显示请求由挂件消费，若未收到响应，脚本会在约 3 秒后尝试清理自己创建的空文件。异常退出可能留下请求文件。
 - 向 Agent 提问时，你的提问、工具输出和回答可能由所选客户端、模型提供商或所在工作区处理和保留。使用本地命令也可能产生客户端记录。保留期限取决于你选择的服务与工作区设置。只想在本机查看时，直接打开挂件菜单即可。
-- 由客户端安装或更新插件时，目录和代码托管服务会按各自规则处理下载请求。点击 GitHub 或 B 站链接会让浏览器访问对应网站。向作者反馈时，只会提供你主动发送的信息。请勿在公开问题中上传聊天日志、令牌、私密路径或存档。
+- 安装或更新插件时，npm、所选镜像或 GitHub 会按各自规则处理下载请求。DSH 获取桌面包时，GitHub 及其文件服务会收到 IP 地址、请求的版本与平台文件名等常规请求信息。下载请求不附带存档、Agent 日志或用户凭据。点击 GitHub 或 B 站链接会让浏览器访问对应网站。请勿在公开反馈中上传聊天日志、令牌、私密路径或存档。
 
 ## 如何控制自己的数据
 
-1. 在挂件的「··· → Token 用量 → 全部来源」中管理可暂停的来源。退出挂件可停止计量。卸载技能会移除 Agent 入口，保留独立的桌面应用与进度。
+1. 在挂件的「··· → Token 用量 → 全部来源」中管理可暂停的来源。退出挂件可停止计量。卸载插件会移除 Agent 入口，保留单独运行的挂件及进度。退出挂件、卸载 DSH 插件后，可检查并移除上述 `dafeiyu` 缓存目录及其修复备份。
 2. 要清除本机进度，先退出挂件。如需保留进度可自行备份，再移除对应的 `CodexPulse` 目录和不再需要的备份。此操作会清除存档和偏好，无法撤销。它不会清理 Agent 自己的日志，重开挂件可能再次读到 Codex 历史记录。
 3. 要删除对话中的查询结果，请在相应客户端管理对话记录。
 
@@ -43,6 +47,8 @@ Codex 可以计入本机已有的用量。其他来源从启用后开始累计�
 
 ## English summary
 
-DaFeiYu has no account or analytics backend. Installation adds a skill without starting the separate desktop app. The skill can calculate from supplied numbers and bundled prices, match a download to the local system, read saved game totals on request, or signal an existing local widget. It does not open agent session logs or transmit data over the network. Status reads the widget's accounting files and save locally. These files may contain session file names, source names, timestamps and identifiers. Only selected counts, the equipped rod and a status code are returned. The helper retains no separate history. The host and model provider may process and retain conversation and tool outputs under their own terms.
+DaFeiYu has no account or analytics backend. Codex and Claude Code install a skill only. DSH Desktop opens the metering companion on first activation. The official DSH archive includes Windows x64. Other platforms and source installs fetch a pinned desktop build from GitHub. The plugin verifies its digest and extracted contents before launch. GitHub receives normal download requests. The DSH profile keeps program files, a first-run marker and any damaged copies retained during repair. Quit the widget and uninstall the plugin before removing that cache.
+
+The conversational helper uses supplied numbers and bundled prices, identifies local downloads, reads saved game totals on request or signals a running widget. It does not open agent session logs. Accounting files may contain session file names, source names, timestamps and identifiers. Only selected counts, the equipped rod and a status code are returned. The helper retains no separate history. The host and model provider may process and retain conversation and tool outputs under their own terms.
 
 The optional desktop app reads compatible local logs for usage, timestamps, quotas and deduplication. It stores local accounting records, game progress, settings and diagnostics. The author receives no automatic uploads. Monthly reports cover 30 days. The app may keep totals, caches, backups and saves until you remove them. Quit the app to stop monitoring and remove the local data directory and backups to erase progress. Uninstalling the skill leaves them intact. Managing your agent's logs and chat history is separate. Visiting links and installing from directories involve their respective providers. Contact the author privately via [Bilibili](https://space.bilibili.com/1668680184).

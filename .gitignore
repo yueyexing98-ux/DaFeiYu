@@ -19,6 +19,7 @@
 *.blend[0-9]*
 *.zip
 *.tar.gz
+*.tgz
 *.bak
 *.new
 *.tmp

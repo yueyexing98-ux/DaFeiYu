@@ -12,11 +12,19 @@
 
 ## 在 Agent 里使用大肥鱼
 
-配套技能支持 Codex、Claude Code 和 DeepSeek Harness。可以问「大肥鱼，2,500 万 Token 能钓多久？」「大肥鱼的米饭还差多少？」「帮我把大肥鱼从托盘叫回来」。试算和查鱼价无需存档，读取进度及唤回需在运行挂件的电脑上操作。使用随包脚本需 Node.js 18 或以上版本。
+**DSH 桌面版一键安装**　在「插件 → 添加插件」里粘贴下面的地址，安装并启用。首次启用会打开挂件。如果客户端提示重启，按提示重启即可。
 
-[下载三端插件包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/v0.21.0/DaFeiYu-plugins-0.21.0.zip) · [安装和卸载指南](docs/PLUGINS.md) · [隐私说明](docs/PRIVACY.md)
+```text
+https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/dsh-plugin-dafeiyu-0.22.0.tgz
+```
 
-插件由作者通过 GitHub 分发，尚未上架官方目录。Codex 和 Claude Code 可以添加本仓库，DSH 可以在「发现」中添加作者的自定义索引。网络不稳定时可用上方的插件包从本地安装。**实时计量、钓鱼和桌宠动画需要单独运行桌面挂件**。三端共用同一用户的挂件进度，不重复上报用量。
+当 [npm](https://www.npmjs.com/package/dsh-plugin-dafeiyu) 提供 0.22.0 时，也可在同一位置填 `dsh-plugin-dafeiyu@0.22.0`。如果源里只有占位版本或还未同步，请用上方地址。
+
+在 DSH 输入框单独发送 `/dafeiyu` 能打开或唤回挂件。`/dafeiyu status` 检查安装，`/dafeiyu repair` 重新安装程序并保留存档。Windows x64 程序已随安装包提供。macOS 和 Linux 首次启用时从本仓库下载对应的桌面版并校验。系统要求见下表。
+
+**Codex 和 Claude Code** 可以添加本仓库安装配套技能，桌面动画和实时计量需另行启动下方的桌面挂件。三个客户端共用本机进度，都能问「大肥鱼，2,500 万 Token 能钓多久？」或查询鱼价。技能脚本需要 Node.js 18 或以上版本。插件由作者分发，尚未上架官方目录。
+
+[下载三端插件包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/DaFeiYu-plugins-0.22.0.zip) · [安装和卸载指南](docs/PLUGINS.md) · [隐私说明](docs/PRIVACY.md)
 
 ## 下载和启动
 

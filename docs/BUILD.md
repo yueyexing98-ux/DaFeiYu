@@ -64,13 +64,20 @@ python -B scripts/pack-source.py
 
 ```sh
 python -B tests/check-balance.py
-node --test tests/plugin.test.mjs
+node --test tests/plugin.test.mjs tests/dsh-desktop.test.mjs
 python -B scripts/pack-plugins.py
 ```
 
-玩家下载的三端包是 `dist/DaFeiYu-plugins-0.21.0.zip`，包含两份市场清单、插件源、DSH 安装包、说明与许可。另一个 submission 压缩包仅用于目录送审准备。分发前请在干净目录中按[玩家指南](PLUGINS.md)验证安装。公开索引保存在 `distribution/dsh/index.json`，以公开提交固定插件代码。更新时先推送插件提交，再更新索引，避免让索引引用自身所在的提交。
+玩家下载的三端包是 `dist/DaFeiYu-plugins-0.22.0.zip`，包含两份市场清单、插件源、DSH 安装包、说明与许可。另一个 submission 压缩包仅用于目录送审准备。Codex 和 Claude Code 的技能版本仍为 0.21.0。分发前在干净目录中按[玩家指南](PLUGINS.md)验证安装。
 
-数值确有变化时，先更新数值表并执行 `python -B tests/check-balance.py --sync-plugin`。打包前确认 `plugins/dafeiyu/LICENSE` 与根目录一致。生成 DSH 索引需在已提交且插件与该提交一致的工作树中执行 `python -B scripts/pack-plugins.py --commit HEAD`。只有对应哈希已在 GitHub 公开后，索引才可供他人安装。
+不传 `--desktop-dir` 会生成轻量包，首次启用从 GitHub 获取对应的桌面程序。重建正式 DSH 包时，将 [0.21.0 桌面发行版](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/v0.21.0) 的 `DaFeiYu-win-x64.zip` 放到 `release/0.21.0/`，脚本会根据 `plugins/dafeiyu/dsh/release.json` 核对摘要。若要运行当前平台的真实解压、文件校验和修复测试，请把对应平台的归档也放进去，并将环境变量 `DAFEIYU_TEST_RELEASE` 指向该目录的绝对路径。
+
+```sh
+python -B scripts/pack-plugins.py --desktop-dir release/0.21.0 --commit HEAD
+npm publish ./dist/DaFeiYu-0.22.0-submission/DSH/dsh-plugin-dafeiyu-0.22.0.tgz --dry-run --ignore-scripts --access public
+```
+
+发布前核对 `plugins/dafeiyu/LICENSE` 与根目录一致，且桌面归档包含第三方声明。数值变化时先更新数值表并执行 `python -B tests/check-balance.py --sync-plugin`。索引构建会检查插件文件与指定提交一致。默认索引使用公开 Git 提交。npm 包公开且校验通过后，打包命令追加 `--npm-index --published-at <Unix秒数>`，可生成由 npm 分发的版本索引。核对来源后再把 `DSH/index.json` 更新到 `distribution/dsh/index.json`。独立插件 Release 需保留桌面版的 latest 下载入口。
 
 在独立测试配置中可将当前仓库作为本地市场，避免改动日常使用的客户端。Codex 使用 `CODEX_HOME`，Claude Code 使用 `CLAUDE_CONFIG_DIR`，DSH 使用 `DSH_HOME`。不要直接向这些目录复制个人存档。以下在源码根目录执行，DSH 示例需先产出上面的资料包。
 
@@ -82,7 +89,7 @@ claude plugin validate plugins/dafeiyu --profile directory --strict
 claude plugin marketplace add ./
 claude plugin install dafeiyu@shy-plugins
 claude plugin list
-dsh plugin --profile headless add ./dist/DaFeiYu-0.21.0-submission/DSH/dsh-plugin-dafeiyu-0.21.0.tgz
+dsh plugin --profile headless add ./dist/DaFeiYu-0.22.0-submission/DSH/dsh-plugin-dafeiyu-0.22.0.tgz
 dsh --profile headless --dump-config
 ```
 
