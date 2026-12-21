@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-dafeiyu",
-  "version": "0.22.0",
-  "description": "大肥鱼干饭记 · 安装后首次启用即打开钓鱼桌宠。Windows x64 随包附带，macOS 和 Linux 自动获取并校验。输入 /dafeiyu 重新打开。",
+  "version": "0.22.1",
+  "description": "大肥鱼干饭记 · 开启插件即可打开或唤回钓鱼桌宠，关闭时自动存档退出。Windows x64 随包附带，macOS 和 Linux 自动获取并校验。",
   "author": {
     "name": "星月夜Shy",
     "url": "https://space.bilibili.com/1668680184"

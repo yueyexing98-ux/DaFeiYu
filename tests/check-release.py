@@ -1,6 +1,7 @@
-"""Read-only checks for the five desktop archives. Requires Python 3.10+."""
+"""Check the five desktop archives and optionally pin them for DSH. Python 3.10+."""
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import re
 import stat
@@ -128,6 +129,7 @@ if __name__ == "__main__":
     parser.add_argument("folder", nargs="?", type=Path, default=ROOT / "release")
     parser.add_argument("--windows", type=Path, default=ROOT / "artifacts/windows/DaFeiYu.exe")
     parser.add_argument("--compare", type=Path, help="Independently rebuilt release folder")
+    parser.add_argument("--write-dsh-manifest", action="store_true", help="Pin the verified desktop files in the DSH plugin")
     args = parser.parse_args()
     primary = verify(args.folder, args.windows)
     if args.compare:
@@ -137,3 +139,18 @@ if __name__ == "__main__":
             changed = [f for f in entries.keys() | other.keys() if entries.get(f) != other.get(f)]
             check(not changed, f"Payload or permission differences in {name}: {changed}")
         print(f"PASS identical contents and permissions for {sum(map(len, primary.values()))} files")
+    if args.write_dsh_manifest:
+        source = ROOT / "plugins/dafeiyu"
+        version = json.loads((source / "package.json").read_text("utf8"))["version"]
+        check((ROOT / "desktop/使用说明.txt").read_text("utf-8-sig").splitlines()[0].endswith(" " + version),
+              "DSH and desktop versions differ")
+        targets = {}
+        for name, files in sorted(primary.items()):
+            rid = name.removeprefix("DaFeiYu-").split(".")[0]
+            tree = "".join(f"{files[key][1]}  {key}\n" for key in sorted(files)).encode()
+            path = args.folder / name
+            targets[rid] = {"file": name, "size": path.stat().st_size, "sha256": file_digest(path),
+                            "count": len(files), "tree": hashlib.sha256(tree).hexdigest()}
+        manifest = json.dumps({"version": version, "targets": targets}, indent=2)
+        (source / "dsh/release.json").write_text(manifest + "\n", encoding="utf8", newline="\n")
+        print(f"Pinned {len(targets)} DSH desktop archives for {version}")

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "大肥鱼干饭记",
-    "description": "安装后首次启用即打开钓鱼桌宠。Windows x64 随包附带，macOS 和 Linux 自动获取并校验。输入 /dafeiyu 重新打开。",
+    "description": "开启即打开或唤回，关闭时存档退出，停止计量和钓鱼。也可输入 /dafeiyu 打开。Windows x64 随包附带，macOS 和 Linux 自动获取并校验。",
     "detail": "dsh/README.md"
   }
 }

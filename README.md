@@ -12,19 +12,23 @@
 
 ## 在 Agent 里使用大肥鱼
 
-**DSH 桌面版一键安装**　在「插件 → 添加插件」里粘贴下面的包名，安装并启用。首次启用会打开挂件。如果客户端提示重启，按提示重启即可。
+**DSH 桌面版一键安装**　在「插件 → 添加插件」里粘贴下面的包名，安装并启用。如果客户端提示重启，按提示重启即可。
 
 ```text
 dsh-plugin-dafeiyu
 ```
 
-当前版本为 [0.22.0](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.0)。如果镜像还没同步，可以选择 npm 官方源，或[下载 GitHub 安装包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/dsh-plugin-dafeiyu-0.22.0.tgz)后从本地添加。[安装指南](docs/PLUGINS.md)也提供了可以直接粘贴的地址。
+当前版本为 [0.22.1](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.1)。如果镜像还没同步，可以选择 npm 官方源，或[下载 GitHub 安装包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/dsh-plugin-dafeiyu-0.22.1.tgz)后从本地添加。[安装指南](docs/PLUGINS.md)也提供了可以直接粘贴的地址。
+
+打开插件开关会启动大肥鱼，已隐藏到托盘时会把她唤回。关闭开关会保存进度并退出由插件启动的挂件，主竿、自动竿和 Token 计量一起停止。再次启用后接着玩，关闭期间的用量不会补发米饭。
+
+从旧版升级时，请先在旧挂件的「更多设置」里点「退出挂件」，再更新插件并重启 DSH。保留存档即可。
 
 在 DSH 输入框单独发送 `/dafeiyu` 能打开或唤回挂件。`/dafeiyu status` 检查安装，`/dafeiyu repair` 重新安装程序并保留存档。Windows x64 程序已随安装包提供。macOS 和 Linux 首次启用时从本仓库下载对应的桌面版并校验。系统要求见下表。
 
 **Codex 和 Claude Code** 可以添加本仓库安装配套技能，桌面动画和实时计量需另行启动下方的桌面挂件。三个客户端共用本机进度，都能问「大肥鱼，2,500 万 Token 能钓多久？」或查询鱼价。技能脚本需要 Node.js 18 或以上版本。插件由作者分发，尚未上架官方目录。
 
-[下载三端插件包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/DaFeiYu-plugins-0.22.0.zip) · [安装和卸载指南](docs/PLUGINS.md) · [隐私说明](docs/PRIVACY.md)
+[下载三端插件包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/DaFeiYu-plugins-0.22.1.zip) · [安装和卸载指南](docs/PLUGINS.md) · [隐私说明](docs/PRIVACY.md)
 
 ## 下载和启动
 

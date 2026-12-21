@@ -1,4 +1,4 @@
-大肥鱼干饭记 0.21.0
+大肥鱼干饭记 0.22.1
 
 作者  星月夜Shy
 项目  https://github.com/yueyexing98-ux/DaFeiYu

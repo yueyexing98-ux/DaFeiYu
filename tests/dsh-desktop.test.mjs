@@ -32,7 +32,8 @@ test('five fixed assets, no arbitrary source, no install scripts', async () => {
   for (const [system, arch] of [['win32','x64'],['linux','arm64'],['linux','x64'],['darwin','arm64'],['darwin','x64']]) {
     const spec = target(system, arch)
     assert.ok(spec.size > 1000000 && spec.size < 70000000)
-    assert.equal(spec.url, 'https://github.com/yueyexing98-ux/DaFeiYu/releases/download/v0.21.0/' + spec.file)
+    assert.equal(spec.url, 'https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v' + meta.version + '/' + spec.file)
+    assert.equal(spec.folder, 'desktop-' + meta.version + '-' + spec.id)
     assert.match(spec.sha256, /^[a-f0-9]{64}$/)
     assert.match(spec.tree, /^[a-f0-9]{64}$/)
     assert.ok(trustedSource(new URL(spec.url)))
@@ -104,29 +105,44 @@ test('rejects unknown hosts and honors cancellation before writing anything', as
 })
 
 const local = interactive({name:'desktop', dir:tmpdir()})
-test('first activation, hot reload, reopen, cancellation, status and integrity failure', {skip:!local}, async t => {
-  const {profile, folder, executable} = await temp(t)
+test('old open marker cannot block activation, re-enable, restore or repair', {skip:!local}, async t => {
+  const {profile, root, folder, executable} = await temp(t)
   await mkdir(folder, {recursive:true, mode:0o700})
   await writeFile(executable,'ok')
+  await writeFile(join(root, 'opened'), '0.21.0')
   let opens = 0
-  const opts = {spec:demo, launch:async path => {assert.equal(path,executable);opens++}}
+  const opts = {spec:demo, launch:async (path, signal, dir) => {
+    assert.equal(path,executable)
+    assert.equal(dir,profile.dir)
+    assert.equal(signal.aborted,false)
+    opens++
+  }}
   const one = controller(profile,opts)
-  const batch = await Promise.all([one.invoke('first'), one.invoke(), one.invoke('first')])
+  const batch = await Promise.all([one.invoke(), one.invoke(), one.invoke()])
   assert.equal(batch.every(r=>r.kind==='success'),true)
   assert.equal(opens,1)
   one.dispose()
+  assert.equal((await one.invoke()).kind,'error')
   const two = controller(profile,opts)
-  await two.invoke('first')
-  assert.equal(opens,1)
   assert.equal((await two.invoke()).kind,'success')
   assert.equal(opens,2)
+  assert.equal((await two.invoke()).kind,'success')
+  assert.equal(opens,3)
+  assert.equal(await readFile(join(root,'opened'),'utf8'),'0.21.0')
   await writeFile(executable,'no')
   assert.match((await two.invoke('status')).text,/校验失败/)
   assert.match((await two.invoke()).text,/校验失败/)
-  assert.equal(opens,2)
+  assert.equal(opens,3)
   two.dispose()
   const later=controller(profile,{spec:demo,prepare:async()=>{later.dispose();return executable},launch:assert.fail})
   assert.equal((await later.invoke()).kind,'error')
+  const repair=controller(profile,{...opts,prepare:async (path,spec,signal,options)=>{
+    assert.equal(options.repair,true)
+    return executable
+  }})
+  assert.equal((await repair.invoke('repair')).kind,'success')
+  assert.equal(opens,4)
+  repair.dispose()
 })
 
 const archives = process.env.DAFEIYU_TEST_RELEASE

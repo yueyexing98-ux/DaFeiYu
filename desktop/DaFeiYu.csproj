@@ -3,7 +3,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>DaFeiYu</AssemblyName>
-    <Version>0.21.0</Version>
+    <Version>0.22.1</Version>
     <RootNamespace>Pulse</RootNamespace>
     <Product>大肥鱼干饭记</Product>
     <Description>大肥鱼 · 本地 Token 用量与钓鱼挂件</Description>

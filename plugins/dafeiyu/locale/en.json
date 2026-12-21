@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DaFeiYu",
-    "description": "The desktop fishing companion opens on first activation. Windows x64 included. macOS and Linux fetch a verified release. Type /dafeiyu to reopen.",
+    "description": "Enable to open or restore the companion. Disable to save and quit. Windows x64 included. macOS and Linux fetch a verified release. Type /dafeiyu to reopen.",
     "detail": "dsh/README.md"
   }
 }

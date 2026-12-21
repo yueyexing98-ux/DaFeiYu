@@ -115,6 +115,7 @@ namespace Pulse {
             return Path.Combine(root,"CodexPulse");
         }
         readonly string root, cache, ledger;
+        internal Func<long,bool> Excluded;
         // Keep a high-water mark per rollout, including logs later removed from disk.
         Dictionary<string,long> earned;
         bool unsaved;
@@ -169,7 +170,8 @@ namespace Pulse {
             try {
                 Entry e = json.Deserialize<Entry>(Encoding.UTF8.GetString(line,0,size));
                 if (e == null || e.type != "event_msg" || e.payload == null || e.payload.type != "token_count") return;
-                var at = DateTimeOffset.Parse(e.timestamp, CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal).LocalDateTime;
+                var stamp = DateTimeOffset.Parse(e.timestamp, CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal);
+                var at = stamp.LocalDateTime;
                 var quota = e.payload.rate_limits;
                 if (quota != null && (quota.limit_id == null || quota.limit_id == "codex") &&
                     (quota.primary != null || quota.secondary != null) && at >= state.QuotaAt) {
@@ -186,6 +188,9 @@ namespace Pulse {
                     state.Last = total;
                 } else delta = info.last_token_usage;
                 if (delta == null || delta.total_tokens <= 0) return;
+                // Still advance the cumulative counter across disabled periods.
+                // Otherwise the next active event would pay out the whole gap.
+                if (Excluded != null && Excluded(stamp.ToUnixTimeMilliseconds())) return;
                 state.Lifetime += delta.total_tokens;
                 if(at < cutoff) return;
                 var key = at.AddMinutes(-(at.Minute % 30)).ToString(Stamp,CultureInfo.InvariantCulture);

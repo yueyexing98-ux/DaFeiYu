@@ -14,7 +14,7 @@ import { setTimeout as wait } from 'node:timers/promises'
 const exec = promisify(execFile)
 const here = fileURLToPath(new URL('.', import.meta.url))
 const release = JSON.parse(await readFile(join(here, 'release.json'), 'utf8'))
-const origin = 'https://github.com/yueyexing98-ux/DaFeiYu/releases/download/v' + release.version + '/'
+const origin = 'https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v' + release.version + '/'
 const hosts = new Set(['github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com'])
 const systems = { win32: 'win', linux: 'linux', darwin: 'osx' }
 
@@ -236,12 +236,14 @@ export async function prepare(root, spec, signal, { bundled = here, repair = fal
   }
 }
 
-export async function openDesktop(executable, signal) {
+export async function openDesktop(executable, signal, profileDir) {
   signal?.throwIfAborted()
+  if (!profileDir || !isAbsolute(profileDir)) throw new Error('directory')
   const env = childEnvironment()
   const mac = process.platform === 'darwin'
   const command = mac ? '/usr/bin/open' : executable
-  const args = mac ? ['-n', executable] : []
+  const args = mac ? ['-n', executable, '--args'] : []
+  args.push('--dsh-profile', profileDir)
   await new Promise((resolve, reject) => {
     const child = spawn(command, args, {
       shell: false, detached: true, stdio: 'ignore', env, cwd: dirname(executable)

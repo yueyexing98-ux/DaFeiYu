@@ -102,6 +102,7 @@ namespace Pulse {
                 if(selfCheck)WindowChecks();
             };
             window.Closed+=(_,_)=>{
+                if(dshTimer!=null)dshTimer.Stop();
                 face.SetHostActive(false);
                 timer.Stop();waves.Stop();
                 face.TickFleet(true);SavePrefs();

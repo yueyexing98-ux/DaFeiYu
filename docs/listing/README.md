@@ -1,6 +1,6 @@
 # 大肥鱼干饭记 · 目录送审准备
 
-作者为 **星月夜Shy**。本资料用于准备送审，尚未提交到各平台的官方目录。玩家可从 GitHub 获取[桌面应用 0.21.0](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/v0.21.0) 或[三端插件包 0.22.0](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/dsh-v0.22.0)。
+作者为 **星月夜Shy**。本资料用于准备送审，尚未提交到各平台的官方目录。玩家可从 GitHub 获取[桌面应用 0.21.0](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/v0.21.0) 或[三端插件包 0.22.1](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/dsh-v0.22.1)。
 
 | 目标 | 交付形式 | 申请方式 |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | [Claude Code](CLAUDE.md) | GitHub 插件目录、清单、README 和许可，另备本地预览 ZIP | 在 Anthropic 开发者门户选择 Plugin bundle，填写仓库与子目录 |
 | [DeepSeek Harness](DSH.md) | DSH 插件包、中英文资料、固定版本的索引、维护者咨询稿 | 可从「添加插件」直接安装，也可添加作者索引在「发现」里搜索。未找到第三方申请全局收录的入口 |
 
-Codex 和 Claude Code 保持技能版 0.21.0，动画和实时用量记录需另外启动桌面挂件。DSH 0.22.0 插件在桌面首次启用时自动打开挂件。三端均可试算、查价，共用本机进度。
+Codex 和 Claude Code 保持技能版 0.21.0，动画和实时用量记录需另外启动桌面挂件。DSH 0.22.1 插件在桌面启用时打开或唤回挂件，关闭时保存退出。三端均可试算、查价，共用本机进度。
 
 ## 送审前
 
@@ -41,7 +41,7 @@ Codex 和 Claude Code 保持技能版 0.21.0，动画和实时用量记录需另
 ```sh
 python -B tests/check-balance.py
 node --test tests/plugin.test.mjs tests/dsh-desktop.test.mjs
-python -B scripts/pack-plugins.py --commit HEAD --desktop-dir release/0.21.0
+python -B scripts/pack-plugins.py --commit HEAD --desktop-dir release/dsh-v0.22.1
 ```
 
 将 `DaFeiYu-win-x64.zip` 放在上述桌面发行目录内。省略 `--desktop-dir` 时 DSH 插件使用网络下载模式。省略 `--commit` 可在源码 ZIP 中打包，不生成 DSH 索引。脚本不执行上传、提交或推送。

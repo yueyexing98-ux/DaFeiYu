@@ -28,6 +28,7 @@ static class SourceCheck {
     }
     public static Snapshot Run(string dir){
         var t=DateTime.Now.AddMinutes(-6);
+        CheckSwitch(Path.Combine(dir,"toggle"),t);
         var paths=new[]{"",Path.Combine(dir,".claude","projects"),Path.Combine(dir,".dsh","sessions")};
         var claude=Path.Combine(Directory.CreateDirectory(Path.Combine(paths[1],"sample-project")).FullName,"demo.jsonl");
         var dsh=Path.Combine(Directory.CreateDirectory(Path.Combine(paths[2],"sample-project","session-1")).FullName,"session.v4.jsonl.zstd");
@@ -89,6 +90,48 @@ static class SourceCheck {
         reader=new AgentUsage(dir,dir,dir);
         Need(reader.Read(t).Errors>0 && !reader.SetEnabled("dsh",true,t) && File.ReadAllText(path)=="bad","corrupt ledger protected");
         return Dynamic(Path.Combine(dir,"automatic"),t);
+    }
+    static void CheckSwitch(string root,DateTime t){
+        var file=PathFor(root,"profiles/desktop/package.json");
+        var dir=Path.GetDirectoryName(file);
+        var state=DshSwitch.FromArgs(new[]{"--dsh-profile",dir});
+        Need(state!=null && !state.ShouldClose() && !state.ShouldClose(),"missing DSH file");
+        Need(DshSwitch.FromArgs(new string[0])==null && DshSwitch.FromArgs(new[]{"--dsh-profile",root})==null &&
+            DshSwitch.FromArgs(new[]{"--dsh-profile","desktop"})==null,"standalone widget");
+        const string off="{\"dsh\":{\"profile\":{\"bundles\":[\"other\"]}}}";
+        const string on="{\"dsh\":{\"profile\":{\"bundles\":[\"other\",\"dsh-plugin-dafeiyu\"]}}}";
+        File.WriteAllText(file,on);
+        Need(!state.ShouldClose() && !state.ShouldClose(),"DSH enabled");
+        File.WriteAllText(file,off);
+        Need(!state.ShouldClose(),"DSH debounce");
+        File.WriteAllText(file,on);
+        Need(!state.ShouldClose(),"rapid re-enable");
+        foreach(var text in new[]{"{","{}","null",off.Replace("\"other\"","null")}){
+            File.WriteAllText(file,text);
+            Need(!state.ShouldClose() && !state.ShouldClose(),"incomplete DSH profile");
+        }
+        File.WriteAllText(file,off);
+        Need(!state.ShouldClose() && state.ShouldClose(),"disabled twice");
+        var codex=PathFor(root,"sessions/test.jsonl");
+        var claude=PathFor(root,".claude/projects/test/chat.jsonl");
+        Func<int,int,string> row=(s,n)=>"{\"type\":\"event_msg\",\"timestamp\":\""+t.AddSeconds(s).ToUniversalTime().ToString("o")+
+            "\",\"payload\":{\"type\":\"token_count\",\"info\":{\"total_token_usage\":{\"total_tokens\":"+n+"}}}}\n";
+        var reader=new AgentUsage(root,root,root);
+        File.WriteAllText(codex,row(0,100));
+        Need(reader.Read(t).Lifetime==100 && reader.PauseForDsh(t.AddSeconds(1)),"save on switch off");
+        File.AppendAllText(codex,row(1,500)+row(2,950));
+        File.WriteAllText(claude,Claude(t.AddSeconds(2),"gap",3000));
+        reader=new AgentUsage(root,root,root);
+        Need(reader.Read(t.AddSeconds(3)).Lifetime==100,"no offline credit");
+        File.AppendAllText(codex,row(3,975));
+        File.AppendAllText(claude,Claude(t.AddSeconds(4),"after",6));
+        Need(reader.Read(t.AddSeconds(5)).Lifetime==175,"new activity after resume");
+        Need(reader.PauseForDsh(t.AddSeconds(6)),"second switch off");
+        File.AppendAllText(codex,row(7,1975));
+        File.Delete(Path.Combine(root,"stats-v2.json"));
+        reader=new AgentUsage(root,root,root);
+        var data=reader.Read(t.AddSeconds(8));
+        Need(data.Lifetime==175 && data.Sum(30).total_tokens==175,"reindex keeps both exclusions");
     }
     static string PathFor(string root,string relative){
         var name=Path.Combine(root,relative.Replace('/',Path.DirectorySeparatorChar));

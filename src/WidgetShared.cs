@@ -23,6 +23,7 @@ namespace Pulse {
         // pet. Keep those values distinct from the deck on restart.
         string startScene="1";
         internal void OpenSavedScene(string[] args){
+            BindDshSwitch(args);
             if(args.Contains("--island"))OpenIsland();
             else if(args.Contains("--cabin"))OpenCabin();
             else if(!face.Mini && startScene=="deck")OpenIsland();

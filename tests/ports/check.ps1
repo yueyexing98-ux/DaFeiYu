@@ -24,7 +24,7 @@ try {
     }
     & $compiler @flags @wpf "/out:$harness" tests\ports\DesktopIsolation.cs tests\ports\LiveWidget.cs tests\ports\DeckActions.cs tests\ports\UsageMenu.cs tests\ports\SternCheck.cs tests\ports\StartupCheck.cs
     if($LASTEXITCODE){throw 'Window test build failed'}
-    $checks=@('notice','tray','restart','usage','meters','newmodes','serving','cabins','modes','gallery','landings','objects','walking','edges','stern','rain')
+    $checks=@('notice','tray','restart','dsh','dsh-hidden','usage','meters','newmodes','serving','cabins','modes','gallery','landings','objects','walking','edges','stern','rain')
     if($NoticeOnly){$checks=@('notice')}
     if($Timing){$checks+='timing'}
     foreach($mode in $checks){

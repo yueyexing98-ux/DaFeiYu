@@ -13,8 +13,8 @@ using Tray=System.Windows.Forms;
 [assembly: System.Reflection.AssemblyTitle("大肥鱼干饭记")]
 [assembly: System.Reflection.AssemblyProduct("大肥鱼干饭记")]
 [assembly: System.Reflection.AssemblyDescription("本地 Token 用量与钓鱼挂件")]
-[assembly: System.Reflection.AssemblyVersion("0.21.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("0.21.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.22.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("0.22.1.0")]
 
 namespace Pulse {
     // WinForms hosts the tray. Reuse the exact WPF atlas and rounded type
@@ -326,6 +326,7 @@ namespace Pulse {
             Loaded+=(s,e)=>{timer.Start();Dispatcher.BeginInvoke(new Action(face.CheckFishing));if(retiredFlag)SavePrefs();Refresh();};
             StateChanged+=(s,e)=>face.SetHostActive(IsVisible && WindowState!=WindowState.Minimized);
             Closed+=(s,e)=>{
+                if(dshTimer!=null)dshTimer.Stop();
                 timer.Stop();waves.Stop();dismiss.Stop();FollowMotion(false);pop.IsOpen=false;
                 face.SetHostActive(false);face.TickFleet(true);SavePrefs();
                 tray.Visible=false;tray.Dispose();bowl.Dispose();menu.Dispose();uiFont.Dispose();

@@ -560,6 +560,40 @@ partial class LiveWidget : IDisposable {
         Require((long)Get(Ledger,"Meals")==1 && (long)Get(face,"Stock")==2 && !Is("Fishing"),"desktop cannot spend meals");
         Console.WriteLine("PASS paid bowl paused in cabin, two automatic rods in desktop mode, no main catches or new debits until back on deck.");
     }
+    void DshManaged(bool hidden){
+        var desktop=Directory.CreateDirectory(Path.Combine(dir,"profiles","desktop")).FullName;
+        var manifest=Path.Combine(desktop,"package.json");
+        const string on="{\"dsh\":{\"profile\":{\"bundles\":[\"dsh-plugin-dafeiyu\"]}}}";
+        const string off="{\"dsh\":{\"profile\":{\"bundles\":[]}}}";
+        File.WriteAllText(manifest,on);
+        bool closed=false;
+        win.Closed+=delegate{closed=true;};
+        Set(win,"startScene","deck");
+        W("OpenSavedScene",(object)new[]{"--dsh-profile",desktop});
+        Set(Get(face,"Data"),"Lifetime",30000000L);
+        Sample(2);
+        Require((bool)F("DineOnDeck"),"DSH start meal");
+        Sample(5);
+        var watcher=(DispatcherTimer)Get(win,"dshTimer");
+        Wait(650);
+        Require(watcher.IsEnabled && !closed && (long)Get(Ledger,"PausedAt")==0,"DSH enabled");
+        if(hidden)W("Action","hide");
+        File.WriteAllText(manifest,"{");
+        Wait(800);
+        Require(!closed && win.IsVisible!=hidden,"incomplete profile must not close or restore");
+        File.WriteAllText(manifest,off);
+        Wait(70);
+        File.WriteAllText(manifest,on);
+        Wait(720);
+        Require(!closed && watcher.IsEnabled,"switch bounced");
+        File.WriteAllText(manifest,off);
+        WaitUntil(()=>closed,3000,"managed widget exit");
+        Require(!watcher.IsEnabled && !timer.IsEnabled && !waves.IsEnabled,"timers stopped");
+        Require((long)Get(Ledger,"PausedAt")>0 && (long)Get(Ledger,"Meals")==1,"paid meal paused");
+        Require(File.ReadAllLines(Path.Combine(dir,"placement.txt"))[10]=="deck","saved deck");
+        Require(File.ReadAllText(Path.Combine(dir,"sources-v1.json")).Contains("\"DshPauses\":[1"),"saved pause");
+        Console.WriteLine("PASS DSH saved meal, placement and metering, then stopped. Hidden = "+hidden);
+    }
     [STAThread] static int Main(string[] args){return DesktopIsolation.Run(()=>Run(args));}
     static int Run(string[] args){
         CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
@@ -569,6 +603,7 @@ partial class LiveWidget : IDisposable {
                     case "notice":x.CheckNotice();break;
                     case "tray":x.TrayRestore();break;
                     case "restart":x.SavedScene();break;
+                    case "dsh":case "dsh-hidden":x.DshManaged(args[1]=="dsh-hidden");break;
                     case "quiet":x.QuietSea(args[3]);break;
                     case "stern":x.SternCheck();break;
                     case "usage":x.UsageMenu();break;

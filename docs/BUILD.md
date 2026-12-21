@@ -68,13 +68,15 @@ node --test tests/plugin.test.mjs tests/dsh-desktop.test.mjs
 python -B scripts/pack-plugins.py
 ```
 
-玩家下载的三端包是 `dist/DaFeiYu-plugins-0.22.0.zip`，包含两份市场清单、插件源、DSH 安装包、说明与许可。另一个 submission 压缩包仅用于目录送审准备。Codex 和 Claude Code 的技能版本仍为 0.21.0。分发前在干净目录中按[玩家指南](PLUGINS.md)验证安装。
+玩家下载的三端包是 `dist/DaFeiYu-plugins-0.22.1.zip`，包含两份市场清单、插件源、DSH 安装包、说明与许可。另一个 submission 压缩包仅用于目录送审准备。Codex 和 Claude Code 的技能版本仍为 0.21.0。分发前在干净目录中按[玩家指南](PLUGINS.md)验证安装。
 
-不传 `--desktop-dir` 会生成轻量包，首次启用从 GitHub 获取对应的桌面程序。重建正式 DSH 包时，将 [0.21.0 桌面发行版](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/v0.21.0) 的 `DaFeiYu-win-x64.zip` 放到 `release/0.21.0/`，脚本会根据 `plugins/dafeiyu/dsh/release.json` 核对摘要。若要运行当前平台的真实解压、文件校验和修复测试，请把对应平台的归档也放进去，并将环境变量 `DAFEIYU_TEST_RELEASE` 指向该目录的绝对路径。
+发布新的 DSH 配套桌面版时，先分别构建并测试五个桌面包。在仅包含五个归档和 SHA256SUMS.txt 的发行目录上运行 `python -B tests/check-release.py release/dsh-v0.22.1 --write-dsh-manifest`，检查生成的摘要后再打包插件。日常验证不需要写入清单。
+
+不传 `--desktop-dir` 会生成轻量包，首次启用从 GitHub 获取对应的桌面程序。重建正式 DSH 包时，将 [0.22.1 配套发行版](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/dsh-v0.22.1) 的 `DaFeiYu-win-x64.zip` 放到 `release/dsh-v0.22.1/`，脚本会根据 `plugins/dafeiyu/dsh/release.json` 核对摘要。若要运行当前平台的真实解压、文件校验和修复测试，请把对应平台的归档也放进去，并将环境变量 `DAFEIYU_TEST_RELEASE` 指向该目录的绝对路径。
 
 ```sh
-python -B scripts/pack-plugins.py --desktop-dir release/0.21.0 --commit HEAD
-npm publish ./dist/DaFeiYu-0.22.0-submission/DSH/dsh-plugin-dafeiyu-0.22.0.tgz --dry-run --ignore-scripts --access public
+python -B scripts/pack-plugins.py --desktop-dir release/dsh-v0.22.1 --commit HEAD
+npm publish ./dist/DaFeiYu-0.22.1-submission/DSH/dsh-plugin-dafeiyu-0.22.1.tgz --dry-run --ignore-scripts --access public
 ```
 
 发布前核对 `plugins/dafeiyu/LICENSE` 与根目录一致，且桌面归档包含第三方声明。数值变化时先更新数值表并执行 `python -B tests/check-balance.py --sync-plugin`。索引构建会检查插件文件与指定提交一致。默认索引使用公开 Git 提交。npm 包公开且校验通过后，打包命令追加 `--npm-index --published-at <Unix秒数>`，可生成由 npm 分发的版本索引。核对来源后再把 `DSH/index.json` 更新到 `distribution/dsh/index.json`。独立插件 Release 需保留桌面版的 latest 下载入口。
@@ -89,7 +91,7 @@ claude plugin validate plugins/dafeiyu --profile directory --strict
 claude plugin marketplace add ./
 claude plugin install dafeiyu@shy-plugins
 claude plugin list
-dsh plugin --profile headless add ./dist/DaFeiYu-0.22.0-submission/DSH/dsh-plugin-dafeiyu-0.22.0.tgz
+dsh plugin --profile headless add ./dist/DaFeiYu-0.22.1-submission/DSH/dsh-plugin-dafeiyu-0.22.1.tgz
 dsh --profile headless --dump-config
 ```
 

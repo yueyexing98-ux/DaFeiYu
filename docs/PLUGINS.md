@@ -2,16 +2,20 @@
 
 ## DSH 桌面版一键安装
 
-打开 **插件 → 添加插件**，粘贴下面的包名，点击安装并启用。首次启用后大肥鱼会出现在桌面。如果 DSH 提示重启，按提示重启。
+打开 **插件 → 添加插件**，粘贴下面的包名，点击安装并启用。如果 DSH 提示重启，按提示重启。
 
 ```text
 dsh-plugin-dafeiyu
 ```
 
-核对版本为 [0.22.0](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.0)。需要固定版本时可输入 `dsh-plugin-dafeiyu@0.22.0`。若镜像还没同步或只看到占位版本，请选择 npm 官方源，或在同一位置粘贴下面的 GitHub 地址。网络较慢时，也可以下载这个 TGZ 文件，从本地添加。
+打开插件开关会启动大肥鱼，已隐藏到托盘时会把她唤回。关闭开关会保存进度并退出由插件启动的挂件，主竿、自动竿和 Token 计量一起停止。再次启用后接着玩，关闭期间的用量不会补发米饭。
+
+从旧版升级时，请先在旧挂件的「更多设置」里点「退出挂件」，再更新插件并重启 DSH。保留存档即可。开关保持开启时，重启 DSH 也会唤回挂件。只退出 DSH 不会自动关闭独立的挂件进程。
+
+核对版本为 [0.22.1](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.1)。需要固定版本时可输入 `dsh-plugin-dafeiyu@0.22.1`。若镜像还没同步或只看到占位版本，请选择 npm 官方源，或在同一位置粘贴下面的 GitHub 地址。网络较慢时，也可以下载这个 TGZ 文件，从本地添加。
 
 ```text
-https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/dsh-plugin-dafeiyu-0.22.0.tgz
+https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/dsh-plugin-dafeiyu-0.22.1.tgz
 ```
 
 | 想做什么 | 在 DSH 输入框单独发送 |
@@ -20,13 +24,13 @@ https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/dsh-plug
 | 检查安装文件 | `/dafeiyu status` |
 | 退出挂件后重新安装程序，保留存档 | `/dafeiyu repair` |
 
-DSH 插件 0.22.0 配套桌面版 0.21.0。Windows 10/11 x64 程序随正式 TGZ 提供，需系统 tar 和 .NET Framework 4.8。macOS 15+ 和 Linux 的 x64、ARM64 首次启用会从作者的 GitHub 下载对应桌面包，先核对 SHA-256，解压后核对文件再启动。从 Git 源码直接安装时，Windows 也会下载。Windows 包未签名，macOS 包未经公证，系统可能阻止运行。Linux 需要 glibc 和 X11 或 XWayland。
+DSH 插件 0.22.1 配套桌面版 0.22.1。Windows 10/11 x64 程序随正式 TGZ 提供，需系统 tar 和 .NET Framework 4.8。macOS 15+ 和 Linux 的 x64、ARM64 首次启用会从作者的 GitHub 下载对应桌面包，先核对 SHA-256，解压后核对文件再启动。从 Git 源码直接安装时，Windows 也会下载。Windows 包未签名，macOS 包未经公证，系统可能阻止运行。Linux 需要 glibc 和 X11 或 XWayland。
 
 DSH 的命令行、远程或无图形界面环境不会自动打开桌宠。Codex 和 Claude Code 的 0.21.0 版技能可直接试算和查价，需要动画和实时计量时请另行[下载并启动桌面版](https://github.com/yueyexing98-ux/DaFeiYu/releases/tag/v0.21.0)。三个客户端共用本机进度。使用技能脚本需要 Node.js 18 或以上。插件由作者分发，尚未进入平台官方目录。
 
 ## 从压缩包安装
 
-下载 [DaFeiYu-plugins-0.22.0.zip](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/DaFeiYu-plugins-0.22.0.zip)，与[校验值](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/DaFeiYu-plugins-0.22.0.sha256)核对后完整解压。保留隐藏的 `.agents` 和 `.claude-plugin`。在包含本说明和 `plugins` 文件夹的目录打开终端，选择对应命令。
+下载 [DaFeiYu-plugins-0.22.1.zip](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/DaFeiYu-plugins-0.22.1.zip)，与[校验值](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/DaFeiYu-plugins-0.22.1.sha256)核对后完整解压。保留隐藏的 `.agents` 和 `.claude-plugin`。在包含本说明和 `plugins` 文件夹的目录打开终端，选择对应命令。
 
 ### Codex
 
@@ -47,7 +51,7 @@ claude plugin install dafeiyu@shy-plugins
 首次运行过 DSH 桌面版后，完全退出它。在终端使用桌面版自带的 `dsh` 命令。npm 版命令行可能无法管理桌面配置。
 
 ```sh
-dsh plugin --profile desktop add ./dsh-plugin-dafeiyu-0.22.0.tgz
+dsh plugin --profile desktop add ./dsh-plugin-dafeiyu-0.22.1.tgz
 ```
 
 重新打开客户端，新建会话，试试问「大肥鱼，2,500 万 Token 能钓多久？」。从空桶算起，会得到两碗米饭，主竿能钓 60 分钟，随机上钩 20 次。

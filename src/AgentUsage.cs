@@ -42,6 +42,9 @@ namespace Pulse {
         sealed class Book {
             public int Version=1;
             public long AutomaticSince;
+            // UTC millisecond pairs [disabled, resumed). An unpaired start
+            // is completed by the next launch, before reading any logs.
+            public List<long> DshPauses=new List<long>();
             public Dictionary<string,Provider> Accounts=new Dictionary<string,Provider>();
         }
         sealed class Cursor {
@@ -63,7 +66,7 @@ namespace Pulse {
         byte[] line=new byte[65536];
         internal AgentUsage(string home,string local,string sandbox=null){
             MeterDependencies.Ready();
-            codex=new UsageReader(home,local);
+            codex=new UsageReader(home,local){Excluded=Excluded};
             discovery=new UsageDiscovery(sandbox??AppDomain.CurrentDomain.GetData("Pulse.AgentSandbox") as string);
             path=Path.Combine(local,"sources-v1.json");
         }
@@ -86,8 +89,38 @@ namespace Pulse {
                     if(entry.Total==0 && entry.Since==0)book.Accounts.Remove(pair.Key);
                 }
                 if(book.AutomaticSince==0){book.AutomaticSince=now;dirty=true;}
+                var spans=book.DshPauses;
+                if(spans==null)throw new InvalidDataException();
+                for(int i=0;i<spans.Count;i++)
+                    if(spans[i]<0 || spans[i]>253402300799999L || i>0 && spans[i]<=spans[i-1])
+                        throw new InvalidDataException();
+                if(spans.Count%2!=0){
+                    if(now>spans.Last())spans.Add(now);
+                    else spans.RemoveAt(spans.Count-1);
+                    dirty=true;
+                }
             }catch(Exception){
                 book=new Book{AutomaticSince=now};damaged=true;
+            }
+        }
+        bool Excluded(long ms){
+            var spans=book.DshPauses;
+            if(spans.Count==0 || ms<spans[0])return false;
+            int pos=spans.BinarySearch(ms);
+            return ((pos<0?~pos:pos+1)&1)!=0;
+        }
+        internal bool PauseForDsh(DateTime now){
+            lock(gate){
+                long ms=new DateTimeOffset(now).ToUnixTimeMilliseconds();
+                Load(ms);
+                if(damaged)return false;
+                var spans=book.DshPauses;
+                if(spans.Count%2==0){
+                    if(spans.Count>0 && ms<=spans.Last())spans.RemoveAt(spans.Count-1);
+                    else spans.Add(ms);
+                    dirty=true;
+                }
+                return Save();
             }
         }
         bool Save(){
@@ -124,7 +157,7 @@ namespace Pulse {
             Provider account;
             bool known=book.Accounts.TryGetValue(agent,out account);
             long since=known?account.Since:book.AutomaticSince;
-            if(since==0 || ev.At<since || known && ev.At<account.Before)return;
+            if(since==0 || ev.At<since || known && ev.At<account.Before || Excluded(ev.At))return;
             if(ev.At>now){
                 if(pos.RetryAt==0 || ev.At<pos.RetryAt)pos.RetryAt=ev.At;
                 return;

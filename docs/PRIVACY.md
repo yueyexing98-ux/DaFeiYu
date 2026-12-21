@@ -1,12 +1,14 @@
 # 大肥鱼干饭记隐私说明
 
-适用于 DaFeiYu 桌面挂件及 Codex、Claude Code 技能 0.21.0，以及 DSH 插件 0.22.0。作者为[星月夜Shy](https://space.bilibili.com/1668680184)。
+适用于 DaFeiYu 桌面挂件和 DSH 插件 0.22.1，以及 Codex、Claude Code 技能 0.21.0。作者为[星月夜Shy](https://space.bilibili.com/1668680184)。
 
 ## 安装技能后会发生什么
 
-Codex 和 Claude Code 只安装对话技能。DSH 桌面版首次启用时会准备并启动桌面挂件，开始下文所述的本机用量计量。没有 npm 安装脚本、开机自启、大肥鱼账号、广告或分析服务，不要求提供 API 密钥。
+Codex 和 Claude Code 只安装对话技能。打开插件开关会启动大肥鱼，已隐藏到托盘时会把她唤回。关闭开关会保存进度并退出由插件启动的挂件，主竿、自动竿和 Token 计量一起停止。再次启用后接着玩，关闭期间的用量不会补发米饭。没有 npm 安装脚本、开机自启、大肥鱼账号、广告或分析服务，不要求提供 API 密钥。
 
-DSH 的正式 TGZ 包内包含 Windows x64 桌面版。macOS 和 Linux 在本机没有已校验副本时，从作者的 GitHub Releases 下载固定版本，核对文件大小、SHA-256 和解压内容。直接装 Git 源码时 Windows 也会下载。可执行文件和首次启动标记保存在桌面配置的 `dafeiyu` 目录，默认位于 `~/.dsh/profiles/desktop/dafeiyu`。安装不会自动读取你的游戏进度发送给 Agent。
+DSH 的正式 TGZ 包内包含 Windows x64 桌面版。macOS 和 Linux 在本机没有已校验副本时，从作者的 GitHub Releases 下载固定版本，核对文件大小、SHA-256 和解压内容。直接装 Git 源码时 Windows 也会下载。可执行文件保存在桌面配置的 `dafeiyu` 目录，默认位于 `~/.dsh/profiles/desktop/dafeiyu`。安装不会自动读取你的游戏进度发送给 Agent。
+
+由插件启动的挂件在本机检查 DSH 桌面配置的 package.json 文件，读取启用列表以确认本插件的开关状态。挂件仅在计量记录里保留停用和恢复的时间戳，重新启用后跳过这段时间内的记录。配置内容不会发送给作者或模型。单独打开的程序不受该开关控制。
 
 在 DSH 中，`/dafeiyu` 启动或唤回，`/dafeiyu status` 检查程序文件，`/dafeiyu repair` 重新安装程序并保留有改动的旧副本。这些命令由本机处理，只返回操作结果。以下是向对话技能提问时的处理范围。
 
@@ -47,7 +49,7 @@ Codex 可以计入本机已有的用量。其他来源从启用后开始累计�
 
 ## English summary
 
-DaFeiYu has no account or analytics backend. Codex and Claude Code install a skill only. DSH Desktop opens the metering companion on first activation. The official DSH archive includes Windows x64. Other platforms and source installs fetch a pinned desktop build from GitHub. The plugin verifies its digest and extracted contents before launch. GitHub receives normal download requests. The DSH profile keeps program files, a first-run marker and any damaged copies retained during repair. Quit the widget and uninstall the plugin before removing that cache.
+DaFeiYu has no account or analytics backend. Codex and Claude Code install a skill only. DSH Desktop opens or restores the companion when enabled. The managed window checks the local desktop profile package.json for the bundle switch. Disabling it saves progress, pauses metering and fishing, and closes that window. Only the pause timestamps are retained for filtering usage. Standalone launches remain independent. The official DSH archive includes Windows x64. Other platforms and source installs fetch a pinned desktop build from GitHub. The plugin verifies its digest and extracted contents before launch. GitHub receives normal download requests. The DSH profile keeps program files and any damaged copies retained during repair. Quit the widget and uninstall the plugin before removing that cache.
 
 The conversational helper uses supplied numbers and bundled prices, identifies local downloads, reads saved game totals on request or signals a running widget. It does not open agent session logs. Accounting files may contain session file names, source names, timestamps and identifiers. Only selected counts, the equipped rod and a status code are returned. The helper retains no separate history. The host and model provider may process and retain conversation and tool outputs under their own terms.
 
