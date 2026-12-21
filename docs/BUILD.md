@@ -60,13 +60,15 @@ python -B scripts/pack-source.py
 
 ## 三端插件
 
-插件源位于 `plugins/dafeiyu`。两个根级市场清单供从源码测试，正式收录分别走各平台流程。技能使用 Node.js 内置模块，不需要安装其他运行时包。若需生成离线 HTML 版说明，可在本地打包环境预装 `markdown-it-py`。缺少它时仍保留 Markdown 原文。
+插件源位于 `plugins/dafeiyu`。两个根级市场清单可从 GitHub 或本地解压目录安装，正式收录分别走各平台流程。技能使用 Node.js 内置模块，不需要安装其他运行时包。若需生成离线 HTML 版说明，可在本地打包环境预装 `markdown-it-py`。缺少它时仍保留 Markdown 原文。
 
 ```sh
 python -B tests/check-balance.py
 node --test tests/plugin.test.mjs
 python -B scripts/pack-plugins.py
 ```
+
+玩家下载的三端包是 `dist/DaFeiYu-plugins-0.21.0.zip`，包含两份市场清单、插件源、DSH 安装包、说明与许可。另一个 submission 压缩包仅用于目录送审准备。分发前请在干净目录中按[玩家指南](PLUGINS.md)验证安装。公开索引保存在 `distribution/dsh/index.json`，以公开提交固定插件代码。更新时先推送插件提交，再更新索引，避免让索引引用自身所在的提交。
 
 数值确有变化时，先更新数值表并执行 `python -B tests/check-balance.py --sync-plugin`。打包前确认 `plugins/dafeiyu/LICENSE` 与根目录一致。生成 DSH 索引需在已提交且插件与该提交一致的工作树中执行 `python -B scripts/pack-plugins.py --commit HEAD`。只有对应哈希已在 GitHub 公开后，索引才可供他人安装。
 
@@ -77,7 +79,7 @@ codex plugin marketplace add .
 codex plugin add dafeiyu@shy-plugins
 codex plugin list -m shy-plugins
 claude plugin validate plugins/dafeiyu --profile directory --strict
-claude plugin marketplace add .
+claude plugin marketplace add ./
 claude plugin install dafeiyu@shy-plugins
 claude plugin list
 dsh plugin --profile headless add ./dist/DaFeiYu-0.21.0-submission/DSH/dsh-plugin-dafeiyu-0.21.0.tgz

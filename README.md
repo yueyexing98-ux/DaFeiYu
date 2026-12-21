@@ -14,7 +14,9 @@
 
 配套技能支持 Codex、Claude Code 和 DeepSeek Harness。可以问「大肥鱼，2,500 万 Token 能钓多久？」「大肥鱼的米饭还差多少？」「帮我把大肥鱼从托盘叫回来」。试算和查鱼价无需存档，读取进度及唤回需在运行挂件的电脑上操作。使用随包脚本需 Node.js 18 或以上版本。
 
-**技能处于送审准备阶段，尚未上架。** 独立桌面挂件仍可直接下载。安装技能不会替你下载或运行程序。三端共用同一用户的挂件进度，不重复上报用量。详见[技能说明](plugins/dafeiyu/README.md)、[隐私说明](docs/PRIVACY.md)和[目录准备清单](docs/listing/README.md)。
+[下载三端插件包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/v0.21.0/DaFeiYu-plugins-0.21.0.zip) · [安装和卸载指南](docs/PLUGINS.md) · [隐私说明](docs/PRIVACY.md)
+
+插件由作者通过 GitHub 分发，尚未上架官方目录。Codex 和 Claude Code 可以添加本仓库，DSH 可以在「发现」中添加作者的自定义索引。网络不稳定时可用上方的插件包从本地安装。**实时计量、钓鱼和桌宠动画需要单独运行桌面挂件**。三端共用同一用户的挂件进度，不重复上报用量。
 
 ## 下载和启动
 

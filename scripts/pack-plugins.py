@@ -1,4 +1,4 @@
-"""Assemble the local directory review kit. Never publish or modify git state."""
+"""Assemble the review kit and the user download. Never publish or modify Git."""
 import argparse
 import base64
 import gzip
@@ -70,6 +70,28 @@ def archive(files):
         require(z.testzip() is None and sorted(files) == sorted(z.namelist()), "ZIP verification")
         require(all(z.read(name) == body for name, body in files.items()), "ZIP content mismatch")
     return out.getvalue()
+
+
+def player_package(files, dsh_package, version, folder):
+    """Include both marketplace roots so the extracted folder works without Git."""
+    package = {f"{FOLDER}/{name}": files[name] for name in FILES}
+    for path in (".agents/plugins/marketplace.json", ".claude-plugin/marketplace.json"):
+        body = read(ROOT / path)
+        market = json.loads(body)
+        source = market["plugins"][0]["source"]
+        location = source["path"] if isinstance(source, dict) else source
+        require(market["name"] == "shy-plugins" and location == "./" + FOLDER, "Marketplace path")
+        package[path] = body
+    package["README.md"] = read(ROOT / "docs/PLUGINS.md")
+    package["LICENSE"] = files["LICENSE"]
+    package[f"dsh-plugin-dafeiyu-{version}.tgz"] = dsh_package
+    dest = folder / f"DaFeiYu-plugins-{version}.zip"
+    checksum = dest.with_suffix(".sha256")
+    require(dest.resolve() == dest and checksum.resolve() == checksum, "Unexpected plugin output link")
+    blob = archive(package)
+    dest.write_bytes(blob)
+    checksum.write_text(hashlib.sha256(blob).hexdigest() + "  " + dest.name + "\n", "ascii")
+    print(f"PASS {len(package)} files for players. {dest.name} ({len(blob)} bytes)")
 
 
 def tarball(files):
@@ -211,6 +233,7 @@ def main():
     zip_path.with_suffix(".sha256").write_text(hashlib.sha256(blob).hexdigest() + "  " + zip_path.name + "\n", "ascii")
     print(f"PASS {len(data)} kit files. {zip_path.name} ({len(blob)} bytes)")
     print("DSH index verified against local source" if args.commit else "DSH index omitted without --commit")
+    player_package(files, data[f"DSH/dsh-plugin-dafeiyu-{v}.tgz"], v, out.parent)
 
 
 if __name__ == "__main__":

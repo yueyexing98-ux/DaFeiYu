@@ -45,7 +45,7 @@ dsh plugin --profile desktop list
 
 使用真实 Git 提交运行 `python -B scripts/pack-plugins.py --commit HEAD`，生成的 `DSH/index.json` 含固定 40 位提交、插件子目录、版本、作者和内嵌图标。索引草稿中的时间取自提交时间。正式分发时用实际发布时间，可传入 `--published-at` 指定 Unix 秒数。
 
-确认该提交已推送且公开可读后，再单独托管索引。若变基、压缩提交或重新打包导致哈希变化，先根据公开提交重建索引。可把文件放在仓库主分支的 `distribution/dsh/index.json`，用下面的直链作为索引地址。**此为计划路径，目前未上线。**
+作者维护的索引地址如下。更新时先推送插件，再把新索引放到主分支的 `distribution/dsh/index.json`。若变基或压缩提交导致哈希变化，请先根据公开提交重建索引。
 
 ```text
 https://raw.githubusercontent.com/yueyexing98-ux/DaFeiYu/main/distribution/dsh/index.json
