@@ -32,15 +32,13 @@
       "versions": [
         {
           "version": "0.22.0",
-          "publishTimestamp": 1797851524,
+          "publishTimestamp": 1797855310,
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.4 <0.4.0-0"
           },
           "source": {
-            "type": "git",
-            "url": "https://github.com/yueyexing98-ux/DaFeiYu",
-            "commit": "aabdf8801a048df251c142d76c97f2b7c2f9528f",
-            "path": "plugins/dafeiyu"
+            "type": "npm",
+            "registry": "https://registry.npmjs.org/"
           }
         }
       ],

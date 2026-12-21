@@ -12,13 +12,13 @@
 
 ## 在 Agent 里使用大肥鱼
 
-**DSH 桌面版一键安装**　在「插件 → 添加插件」里粘贴下面的地址，安装并启用。首次启用会打开挂件。如果客户端提示重启，按提示重启即可。
+**DSH 桌面版一键安装**　在「插件 → 添加插件」里粘贴下面的包名，安装并启用。首次启用会打开挂件。如果客户端提示重启，按提示重启即可。
 
 ```text
-https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/dsh-plugin-dafeiyu-0.22.0.tgz
+dsh-plugin-dafeiyu
 ```
 
-当 [npm](https://www.npmjs.com/package/dsh-plugin-dafeiyu) 提供 0.22.0 时，也可在同一位置填 `dsh-plugin-dafeiyu@0.22.0`。如果源里只有占位版本或还未同步，请用上方地址。
+当前版本为 [0.22.0](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.0)。如果镜像还没同步，可以选择 npm 官方源，或[下载 GitHub 安装包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/dsh-plugin-dafeiyu-0.22.0.tgz)后从本地添加。[安装指南](docs/PLUGINS.md)也提供了可以直接粘贴的地址。
 
 在 DSH 输入框单独发送 `/dafeiyu` 能打开或唤回挂件。`/dafeiyu status` 检查安装，`/dafeiyu repair` 重新安装程序并保留存档。Windows x64 程序已随安装包提供。macOS 和 Linux 首次启用时从本仓库下载对应的桌面版并校验。系统要求见下表。
 

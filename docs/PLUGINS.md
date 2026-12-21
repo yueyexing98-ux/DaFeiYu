@@ -2,16 +2,16 @@
 
 ## DSH 桌面版一键安装
 
-打开 **插件 → 添加插件**，粘贴下面一行，点击安装并启用。首次启用后大肥鱼会出现在桌面。如果 DSH 提示重启，按提示重启。
+打开 **插件 → 添加插件**，粘贴下面的包名，点击安装并启用。首次启用后大肥鱼会出现在桌面。如果 DSH 提示重启，按提示重启。
+
+```text
+dsh-plugin-dafeiyu
+```
+
+核对版本为 [0.22.0](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.0)。需要固定版本时可输入 `dsh-plugin-dafeiyu@0.22.0`。若镜像还没同步或只看到占位版本，请选择 npm 官方源，或在同一位置粘贴下面的 GitHub 地址。网络较慢时，也可以下载这个 TGZ 文件，从本地添加。
 
 ```text
 https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.0/dsh-plugin-dafeiyu-0.22.0.tgz
-```
-
-也可以下载这个文件，选择本地包安装。通过 npm 安装时，请先确认所用源提供 0.22.0，再将下方包名粘贴到同一输入框。若看到占位版本或新版本尚在观察期，可使用上面的 GitHub 地址。
-
-```text
-dsh-plugin-dafeiyu@0.22.0
 ```
 
 | 想做什么 | 在 DSH 输入框单独发送 |
