@@ -12,13 +12,15 @@
 
 ## 在 Agent 里使用大肥鱼
 
-**DSH 桌面版一键安装**　在「插件 → 添加插件」里粘贴下面的包名，安装并启用。如果客户端提示重启，按提示重启即可。
+### DSH 桌面版
+
+在「插件 → 添加插件」里填入下面的包名，安装并启用即可，无需加版本号。
 
 ```text
-dsh-plugin-dafeiyu@0.22.1
+dsh-plugin-dafeiyu
 ```
 
-上面已指定本次修复版。只填 `dsh-plugin-dafeiyu` 时，请核对版本为 [0.22.1](https://www.npmjs.com/package/dsh-plugin-dafeiyu/v/0.22.1)。如果镜像还没同步，可以选择 npm 官方源，或[下载 GitHub 安装包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/dsh-plugin-dafeiyu-0.22.1.tgz)后从本地添加。[安装指南](docs/PLUGINS.md)也提供了可以直接粘贴的地址。
+如果客户端提示重启，按提示重启即可。如果镜像还没同步，可选择 [npm 官方源](https://www.npmjs.com/package/dsh-plugin-dafeiyu)，或[下载 GitHub 安装包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/dsh-plugin-dafeiyu-0.22.1.tgz)后从本地添加。
 
 打开插件开关会启动大肥鱼，已隐藏到托盘时会把她唤回。关闭开关会保存进度并退出由插件启动的挂件，主竿、自动竿和 Token 计量一起停止。再次启用后接着玩，关闭期间的用量不会补发米饭。
 
@@ -26,7 +28,18 @@ dsh-plugin-dafeiyu@0.22.1
 
 在 DSH 输入框单独发送 `/dafeiyu` 能打开或唤回挂件。`/dafeiyu status` 检查安装，`/dafeiyu repair` 重新安装程序并保留存档。Windows x64 程序已随安装包提供。macOS 和 Linux 首次启用时从本仓库下载对应的桌面版并校验。系统要求见下表。
 
-**Codex 和 Claude Code** 可以添加本仓库安装配套技能，桌面动画和实时计量需另行启动下方的桌面挂件。三个客户端共用本机进度，都能问「大肥鱼，2,500 万 Token 能钓多久？」或查询鱼价。技能脚本需要 Node.js 18 或以上版本。插件由作者分发，尚未上架官方目录。
+### Codex
+
+在装有 Codex CLI 和 Git 的电脑上打开终端，依次运行下面两行。Windows 的 PowerShell 如果提示找不到 `codex`，可以[用桌面应用自带的命令安装](docs/PLUGINS.md#windows-桌面版)。
+
+```sh
+codex plugin marketplace add yueyexing98-ux/DaFeiYu --sparse .agents/plugins --sparse plugins/dafeiyu
+codex plugin add dafeiyu@shy-plugins
+```
+
+`shy-plugins` 是星月夜Shy 的插件市场名。已经下载项目的用户也可以[从本地安装](docs/PLUGINS.md#从压缩包安装)。安装后新建 Codex 对话，试试问「大肥鱼，2,500 万 Token 能钓多久？」
+
+Codex 和 [Claude Code](docs/PLUGINS.md#从作者仓库安装) 提供试算、查鱼价、查询进度和唤回已隐藏挂件的对话技能。动画和实时计量由桌面挂件负责。如果 DSH 已经启动了大肥鱼，可以直接共用，不需要再开一个。技能脚本需要 Node.js 18 或更高版本。插件由作者分发，尚未上架官方目录。
 
 [下载三端插件包](https://github.com/yueyexing98-ux/DaFeiYu/releases/download/dsh-v0.22.1/DaFeiYu-plugins-0.22.1.zip) · [安装和卸载指南](docs/PLUGINS.md) · [隐私说明](docs/PRIVACY.md)
 

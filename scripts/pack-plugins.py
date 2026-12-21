@@ -235,7 +235,7 @@ def main():
     if args.commit:
         commit, timestamp = revision(args.commit)
         data["DSH/index.json"] = index(files, commit, args.published_at or timestamp, args.npm_index)
-        target = ("npm 上的 dsh-plugin-dafeiyu@" + v) if args.npm_index else "索引引用 " + commit
+        target = "npm 包名 dsh-plugin-dafeiyu" if args.npm_index else "索引引用 " + commit
     data["index.html"] = page.replace("@@VERSION@@", v).replace("@@SKILL_VERSION@@", skill_version).replace("@@REVISION@@", target).encode()
     data["SHA256SUMS.txt"] = "".join(
         hashlib.sha256(body).hexdigest() + "  " + name + "\n" for name, body in sorted(data.items())).encode()
