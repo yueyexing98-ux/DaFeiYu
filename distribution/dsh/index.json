@@ -31,14 +31,16 @@
       },
       "versions": [
         {
-          "version": "0.22.0",
-          "publishTimestamp": 1797855310,
+          "version": "0.22.1",
+          "publishTimestamp": 1797858956,
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.4 <0.4.0-0"
           },
           "source": {
-            "type": "npm",
-            "registry": "https://registry.npmjs.org/"
+            "type": "git",
+            "url": "https://github.com/yueyexing98-ux/DaFeiYu",
+            "commit": "7c826fac75cba5dae0596784337ccf78534e4b01",
+            "path": "plugins/dafeiyu"
           }
         }
       ],
@@ -47,8 +49,8 @@
         "zh": "大肥鱼干饭记"
       },
       "description": {
-        "en": "The desktop fishing companion opens on first activation. Windows x64 included. macOS and Linux fetch a verified release. Type /dafeiyu to reopen.",
-        "zh": "安装后首次启用即打开钓鱼桌宠。Windows x64 随包附带，macOS 和 Linux 自动获取并校验。输入 /dafeiyu 重新打开。"
+        "en": "Enable to open or restore the companion. Disable to save and quit. Windows x64 included. macOS and Linux fetch a verified release. Type /dafeiyu to reopen.",
+        "zh": "开启即打开或唤回，关闭时存档退出，停止计量和钓鱼。也可输入 /dafeiyu 打开。Windows x64 随包附带，macOS 和 Linux 自动获取并校验。"
       }
     }
   ]
